@@ -19,8 +19,10 @@ interpretation and research use the Meta Model API Responses **REST API**
   seller-image extraction and offer verification.
 - `src/main/java/com/fairbuy/web/`: security filter (owner/access cookies,
   CSRF, rate limits), REST + admin controllers, static frontend/backoffice host.
-- `src/main/resources/db/migration/`: SQL migrations 001–007, reused verbatim
-  and applied idempotently at startup under an advisory lock.
+- `src/main/resources/db/changelog/db.changelog-master.yaml`: Liquibase
+  changelog — SQL changesets execute `db/migration/001–007` verbatim
+  (idempotent), with custom changesets for legacy JSONB conversion and
+  baseline revisions. Runs at startup via `PostgresStore.migrate()`.
 
 Run commands from the repository root. Requires JDK 25 and Maven 3.9+ (or the
 included wrapper):

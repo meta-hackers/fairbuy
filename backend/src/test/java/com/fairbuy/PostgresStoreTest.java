@@ -60,6 +60,19 @@ class PostgresStoreTest {
   }
 
   @Test
+  void liquibaseChangelogIsRecorded() {
+    Integer changesets = store.jdbcTemplate().queryForObject(
+        "SELECT count(*) FROM databasechangelog", Integer.class);
+    assertNotNull(changesets);
+    assertEquals(10, changesets.intValue());
+    // Re-running migrate is a no-op and keeps the same executed set (idempotent SQL).
+    store.migrate();
+    Integer after = store.jdbcTemplate().queryForObject(
+        "SELECT count(*) FROM databasechangelog WHERE id LIKE '00%'", Integer.class);
+    assertEquals(10, after.intValue());
+  }
+
+  @Test
   void crudRevisionsAndOwnership() {
     var settings = Settings.fromMap(Map.of("FAIRBUY_MODE", "demo"));
     var session = newSession();

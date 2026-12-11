@@ -1,6 +1,10 @@
 spring:
   application:
     name: fairbuy-backend
+  liquibase:
+    # Migrations run programmatically in PostgresStore.migrate() (Liquibase engine
+    # with startup retry + /health readiness gate), not via Boot auto-configuration.
+    enabled: false
   main:
     banner-mode: off
   lifecycle:

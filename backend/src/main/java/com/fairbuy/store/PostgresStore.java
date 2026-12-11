@@ -50,7 +50,39 @@ public class PostgresStore implements Store {
   @Override public JdbcTemplate jdbcTemplate() { return jdbc; }
   public TransactionTemplate transactions() { return tx; }
 
-  public void migrate() { new LegacyMigrator(this).migrate(); }
+  /**
+   * Runs the Liquibase changelog (db/changelog/db.changelog-master.yaml):
+   * SQL changesets 001–007 in order, with custom changesets for legacy JSONB
+   * conversion (after 003) and baseline revisions (after 007). Idempotent on
+   * databases already migrated by Liquibase, this migrator's predecessor, or
+   * the former TypeScript backend. Liquibase's own lock table serializes
+   * concurrent deployments; AppConfig retries transient failures.
+   */
+  public void migrate() {
+    long started = System.currentTimeMillis();
+    java.sql.Connection conn = null;
+    try {
+      conn = dataSource.getConnection();
+      liquibase.database.DatabaseConnection dbConnection =
+          new liquibase.database.jvm.JdbcConnection(conn);
+      var liquibase = new liquibase.Liquibase(
+          "db/changelog/db.changelog-master.yaml",
+          new liquibase.resource.ClassLoaderResourceAccessor(),
+          dbConnection);
+      liquibase.update(new liquibase.Contexts(), new liquibase.LabelExpression());
+      Logger.info("database.migrated", Logger.fields("durationMs", System.currentTimeMillis() - started));
+    } catch (Exception e) {
+      throw new IllegalStateException("Database migration failed", e);
+    } finally {
+      if (conn != null) {
+        try {
+          if (!conn.isClosed()) conn.close();
+        } catch (java.sql.SQLException ignored) {
+          // Liquibase may already have closed its connection.
+        }
+      }
+    }
+  }
 
   Connection currentConnection() { return DataSourceUtils.getConnection(dataSource); }
 
@@ -295,6 +327,11 @@ public class PostgresStore implements Store {
   }
 
   void insertRevision(SessionRevision entry) {
+    insertRevision(jdbc, entry);
+  }
+
+  /** Static form so Liquibase custom changesets can insert through their managed connection. */
+  static void insertRevision(JdbcTemplate jdbc, SessionRevision entry) {
     jdbc.update("INSERT INTO session_versions (session_id, version, parent_version, kind, archived, revoked_feedback_ids, state, created_at) "
             + "VALUES (?, ?, ?, ?, ?, ?::jsonb, ?::jsonb, ?::timestamptz)",
         UUID.fromString(entry.session().id), entry.version(), entry.parentVersion(), entry.kind(), entry.archived(),

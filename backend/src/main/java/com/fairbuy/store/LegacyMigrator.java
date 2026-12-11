@@ -1,7 +1,6 @@
 package com.fairbuy.store;
 
 import java.sql.Connection;
-import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import com.fairbuy.config.Logger;
 import com.fairbuy.core.AttrValue;
 import com.fairbuy.core.ChatMessage;
@@ -26,115 +26,108 @@ import com.fairbuy.core.Shopping;
 import com.fairbuy.core.ShoppingConfig;
 import com.fairbuy.core.ShoppingSession;
 import com.fairbuy.core.SourceInfo;
+import liquibase.database.Database;
+import liquibase.database.jvm.JdbcConnection;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.DataSourceUtils;
-import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import tools.jackson.databind.JsonNode;
 
 /**
- * Database migration — port of PostgresStore.migrate() in store.ts.
- * Idempotent DDL serialized with a PostgreSQL advisory lock; legacy JSONB rows
- * (pre-normalization) are converted into baseline revisions, then normalized
- * child rows are read for sessions that predate session_versions.
+ * Legacy-data helpers used by the Liquibase custom changesets (see
+ * db/changelog/db.changelog-master.yaml). The SQL migrations themselves run as
+ * Liquibase sqlFile changesets; these helpers cover the two steps SQL cannot:
+ * converting pre-normalization JSONB session rows (changeset after 003) and
+ * inserting single baseline revisions for sessions that predate
+ * session_versions (changeset after 007). Port of the legacy paths in
+ * PostgresStore.migrate() (store.ts).
  */
-public class LegacyMigrator {
-  private final PostgresStore store;
-  private final JdbcTemplate jdbc;
+public final class LegacyMigrator {
+  private LegacyMigrator() {}
 
-  public LegacyMigrator(PostgresStore store) {
-    this.store = store;
-    this.jdbc = store.jdbcTemplate();
+  /** Converted legacy JSON sessions by id, populated by the conversion changeset
+   *  for the later baseline changeset in the same Liquibase run. */
+  static final Map<String, ShoppingSession> CONVERTED = new ConcurrentHashMap<>();
+
+  /** JdbcTemplate bound to the connection Liquibase is managing for this changeset. */
+  public static JdbcTemplate jdbcFor(Database database) {
+    Connection conn = ((JdbcConnection) database.getConnection()).getWrappedConnection();
+    return new JdbcTemplate(new SingleConnectionDataSource(conn, false));
   }
 
-  private static final String[] MIGRATIONS = {
-      "001_initial.sql", "002_backoffice.sql", "003_session_startup.sql"
-  };
-  private static final String[] MIGRATIONS_AFTER_LEGACY = {
-      "004_session_versions.sql", "005_source_catalog.sql", "006_diagnostics.sql", "007_seller_search.sql"
-  };
+  public static boolean hasDataColumn(JdbcTemplate jdbc) {
+    Integer count = jdbc.queryForObject(
+        "SELECT count(*) FROM information_schema.columns WHERE table_schema = current_schema() "
+            + "AND table_name = 'shopping_sessions' AND column_name = 'data'", Integer.class);
+    return count != null && count > 0;
+  }
 
-  private void runScript(Connection conn, String name) {
-    try (var in = getClass().getResourceAsStream("/db/migration/" + name);
-         Statement st = conn.createStatement()) {
-      if (in == null) throw new IllegalStateException("Missing migration " + name);
-      String sql = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
-      // pgjdbc simple-query protocol executes the whole script, including DO $$ blocks.
-      st.execute(sql);
-    } catch (RuntimeException e) {
-      throw e;
-    } catch (Exception e) {
-      throw new IllegalStateException("Migration failed: " + name, e);
+  /**
+   * Convert legacy `shopping_sessions.data` JSONB rows into identity rows.
+   * The data column is deliberately NOT dropped here (a later changeset does
+   * that after baselines), so a crash between changesets can re-derive the
+   * same sessions from JSON on the next run.
+   */
+  public static Map<String, ShoppingSession> convertLegacyData(JdbcTemplate jdbc) {
+    Map<String, ShoppingSession> converted = new LinkedHashMap<>();
+    if (!hasDataColumn(jdbc)) return converted;
+    List<Object[]> legacy = jdbc.query(
+        "SELECT id::text, owner_hash, data::text FROM shopping_sessions WHERE data IS NOT NULL",
+        (rs, n) -> new Object[]{rs.getString(1), rs.getString(2), rs.getString(3)});
+    Logger.info("database.legacy_sessions.found", Logger.fields("sessions", legacy.size()));
+    for (Object[] row : legacy) {
+      try {
+        JsonNode data = JsonUtils.MAPPER.readTree((String) row[2]);
+        ShoppingSession session = normalizeLegacySession(data);
+        writeLegacyIdentity(jdbc, session, (String) row[1]);
+        converted.put(session.id, session);
+        CONVERTED.put(session.id, session);
+      } catch (RuntimeException e) {
+        Logger.error("database.legacy_session.failed", Logger.fields("sessionId", row[0]));
+        throw e;
+      }
+    }
+    Logger.info("database.legacy_sessions.converted", Logger.fields("sessions", converted.size()));
+    return converted;
+  }
+
+  /** Insert one baseline revision for every session that has none (upgrade-time state). */
+  public static void insertBaselines(JdbcTemplate jdbc) {
+    List<String> ids = jdbc.query(
+        "SELECT id::text FROM shopping_sessions s WHERE NOT EXISTS "
+            + "(SELECT 1 FROM session_versions v WHERE v.session_id = s.id)",
+        (rs, n) -> rs.getString(1));
+    int inserted = 0;
+    for (String id : ids) {
+      ShoppingSession session = CONVERTED.get(id);
+      if (session == null) session = readLegacyDataSession(jdbc, id);
+      if (session == null) session = readLegacySession(jdbc, id);
+      if (session != null) {
+        PostgresStore.insertRevision(jdbc, SessionChanges.revision(null, session, "migrated"));
+        inserted++;
+      }
+    }
+    if (inserted > 0) {
+      Logger.info("database.baselines.inserted", Logger.fields("sessions", inserted));
     }
   }
 
-  public void migrate() {
-    long started = System.currentTimeMillis();
-    TransactionTemplate tx = store.transactions();
-    tx.execute(status -> {
-      Connection conn = DataSourceUtils.getConnection(store.dataSource());
-      try {
-        try (Statement st = conn.createStatement()) {
-          st.execute("SELECT pg_advisory_xact_lock(731692401)");
-        }
-        for (String name : MIGRATIONS) runScript(conn, name);
-        boolean hasDataColumn = jdbc.queryForObject(
-            "SELECT count(*) FROM information_schema.columns WHERE table_schema = current_schema() "
-                + "AND table_name = 'shopping_sessions' AND column_name = 'data'", Integer.class) > 0;
-        int migrated = 0;
-        if (hasDataColumn) {
-          List<Object[]> legacy = jdbc.query(
-              "SELECT id::text, owner_hash, data::text FROM shopping_sessions WHERE data IS NOT NULL",
-              (rs, n) -> new Object[]{rs.getString(1), rs.getString(2), rs.getString(3)});
-          Logger.info("database.legacy_sessions.found", Logger.fields("sessions", legacy.size()));
-          for (Object[] row : legacy) {
-            try {
-              JsonNode data = JsonUtils.MAPPER.readTree((String) row[2]);
-              ShoppingSession session = normalizeLegacySession(data);
-              writeLegacyIdentity(session, (String) row[1]);
-              migrated++;
-            } catch (RuntimeException e) {
-              Logger.error("database.legacy_session.failed", Logger.fields("sessionId", row[0]));
-              throw e;
-            }
-          }
-          jdbc.update("ALTER TABLE shopping_sessions DROP COLUMN IF EXISTS data");
-        }
-        for (String name : MIGRATIONS_AFTER_LEGACY) runScript(conn, name);
-        // Single baseline preserves state at upgrade time (port of the TS baseline loop).
-        List<String> baselines = jdbc.query(
-            "SELECT id::text FROM shopping_sessions s WHERE NOT EXISTS "
-                + "(SELECT 1 FROM session_versions v WHERE v.session_id = s.id)",
-            (rs, n) -> rs.getString(1));
-        for (String id : baselines) {
-          if (hasDataColumn) {
-            // Freshly converted legacy JSON sessions: their in-memory form is the baseline.
-            ShoppingSession session = legacyBaseline(id);
-            if (session != null) store.insertRevision(SessionChanges.revision(null, session, "migrated"));
-          } else {
-            ShoppingSession session = readLegacySession(id);
-            if (session != null) store.insertRevision(SessionChanges.revision(null, session, "migrated"));
-          }
-        }
-        Logger.info("database.migrated", Logger.fields("durationMs", System.currentTimeMillis() - started,
-            "legacySessionsMigrated", migrated, "droppedLegacyDataColumn", hasDataColumn));
-        return null;
-      } catch (RuntimeException e) {
-        throw e;
-      } catch (Exception e) {
-        throw new IllegalStateException("Database migration failed", e);
-      } finally {
-        DataSourceUtils.releaseConnection(conn, store.dataSource());
-      }
-    });
+  static ShoppingSession readLegacyDataSession(JdbcTemplate jdbc, String id) {
+    if (!hasDataColumn(jdbc)) return null;
+    List<String> rows = jdbc.query(
+        "SELECT data::text FROM shopping_sessions WHERE id = ? AND data IS NOT NULL",
+        (rs, n) -> rs.getString(1), UUID.fromString(id));
+    if (rows.isEmpty()) return null;
+    return normalizeLegacySession(JsonUtils.MAPPER.readTree(rows.get(0)));
   }
 
-  private final Map<String, ShoppingSession> convertedLegacy = new HashMap<>();
-
-  private ShoppingSession legacyBaseline(String id) {
-    return convertedLegacy.get(id);
+  public static void dropLegacyDataColumn(JdbcTemplate jdbc) {
+    if (hasDataColumn(jdbc)) {
+      jdbc.update("ALTER TABLE shopping_sessions DROP COLUMN IF EXISTS data");
+      Logger.info("database.legacy_data_column.dropped");
+    }
   }
 
-  private void writeLegacyIdentity(ShoppingSession session, String owner) {
+  static void writeLegacyIdentity(JdbcTemplate jdbc, ShoppingSession session, String owner) {
     jdbc.update("INSERT INTO shopping_sessions (id, owner_hash, version, mode, stage, ask_session_id, configure_session_id, ready, selected_product_id, created_at, updated_at) "
             + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?::timestamptz, ?::timestamptz) "
             + "ON CONFLICT (id) DO UPDATE SET version = EXCLUDED.version, mode = EXCLUDED.mode, stage = EXCLUDED.stage, "
@@ -144,7 +137,6 @@ public class LegacyMigrator {
         UUID.fromString(session.id), owner, session.version, session.mode, session.stage,
         parseUuidOrNull(session.askSessionId), parseUuidOrNull(session.configureSessionId),
         session.ready, session.selectedProductId, session.createdAt, session.updatedAt);
-    convertedLegacy.put(session.id, session);
   }
 
   private static UUID parseUuidOrNull(String v) {
@@ -305,7 +297,7 @@ public class LegacyMigrator {
         COALESCE((SELECT jsonb_agg(to_jsonb(x) ORDER BY x.round_id, x.position) FROM round_sources x JOIN discovery_rounds r ON r.id = x.round_id WHERE r.session_id = ?), '[]'::jsonb) AS sources
       """;
 
-  private ShoppingSession readLegacySession(String id) {
+  static ShoppingSession readLegacySession(JdbcTemplate jdbc, String id) {
     List<Map<String, Object>> rows = jdbc.queryForList("SELECT id::text AS id, version, mode, stage, ask_session_id::text AS ask_session_id, "
         + "configure_session_id::text AS configure_session_id, ready, selected_product_id, created_at::text AS created_at, updated_at::text AS updated_at "
         + "FROM shopping_sessions WHERE id = ?", UUID.fromString(id));
@@ -440,7 +432,7 @@ public class LegacyMigrator {
     return s;
   }
 
-  private Feedback buildFeedbackFromRound(JsonNode f, JsonNode data) {
+  private static Feedback buildFeedbackFromRound(JsonNode f, JsonNode data) {
     Feedback fb = new Feedback();
     fb.id = text(f, "feedback_id");
     fb.productId = f.path("product_id").isNull() ? null : text(f, "product_id");
@@ -456,7 +448,7 @@ public class LegacyMigrator {
     return fb;
   }
 
-  private Offer buildOffer(JsonNode o, Map<String, List<JsonNode>> evidenceMap,
+  private static Offer buildOffer(JsonNode o, Map<String, List<JsonNode>> evidenceMap,
                            Map<String, List<JsonNode>> attributesMap,
                            Map<String, List<JsonNode>> attrEvidenceMap,
                            Map<String, List<JsonNode>> missingMap) {
