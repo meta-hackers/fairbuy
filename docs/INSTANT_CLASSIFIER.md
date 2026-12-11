@@ -48,7 +48,8 @@ The script scores 69 expected checks per model: category, amount, currency, firm
 It calls Cloudflare with the server credentials and is not part of `npm test`:
 
 ```bash
-node --env-file=.env --import tsx backend/eval/instant-classifier.eval.ts [model...]
+# (The former TypeScript eval script was removed with the Java migration;
+#  reproduce its fixed drafts against POST /api/instant-classifier on a test deployment.)
 ```
 
 Set `EVAL_VERBOSE=1` to print the raw model output for each failed draft.

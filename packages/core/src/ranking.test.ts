@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DemoAIProvider } from '../../../backend/src/ai/demo';
+import { demoProducts } from './demo-fixture';
 import { EMPTY_CONFIG, constraintsFor, effectiveConfig, type Constraint, type DiscoveryContext, type Offer } from './index';
 import { finalPrice, rankOffers, scorePoints } from './ranking';
 import { ConfigSchema, askRounds, missingForSearch, rankProducts, roundOutcome } from './shopping';
@@ -8,7 +8,7 @@ const context: DiscoveryContext = {
   sessionId: 'test', discoverySessionId: 'round-1', initialRequest: 'Laptop', initialConfig: EMPTY_CONFIG,
   config: { ...EMPTY_CONFIG, category: 'laptop', country: 'IT', purpose: 'Coding', budgetMax: 700 }, previousProducts: [], discardedProducts: [], feedback: [],
 };
-const offers = (await new DemoAIProvider().discover(context)).products.flatMap(p => p.offers);
+const offers = demoProducts(context).flatMap(p => p.offers);
 const rank = (items: Offer[], hard = true) => rankOffers({ offers: items, constraints: [...constraintsFor({ ...context.config, budgetHard: hard }), { attribute: 'ramGb', op: '>=', value: 16, hard }], spec: { id: 'laptop', attributes: [{ key: 'ramGb', unit: 'GB' }] }, currency: 'EUR' });
 describe('deterministic ranking inherited from Alessandro', () => {
   it('validates optional price bounds while accepting older configurations', () => {

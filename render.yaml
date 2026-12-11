@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 # Keep the existing Virginia service in Render "My Workspace".
 # PostgreSQL is hosted by Supabase; do not provision a Render database.
+# The service builds the repo Dockerfile (Java 25 + Spring Boot 4.2.0 fat jar,
+# frontend built with Node in an earlier stage) — see Dockerfile.
 projects:
   - name: fairbuy
     environments:
@@ -8,20 +10,17 @@ projects:
         services:
           - type: web
             name: fairbuy
-            runtime: node
+            runtime: docker
             repo: https://github.com/meta-hackers/fairbuy
             region: virginia
             plan: free
             numInstances: 1
-            # Build tools are devDependencies, including with NODE_ENV=production.
-            buildCommand: npm ci --include=dev && npm run build && npm prune --omit=dev
-            # Free services migrate after listening. /healthz is liveness.
-            startCommand: node --env-file-if-exists=.env --env-file-if-exists=.env.backoffice backend/dist/main.js
+            dockerfilePath: ./Dockerfile
+            dockerContext: .
+            # Free Docker services migrate after listening. /healthz is liveness.
             healthCheckPath: /healthz
             autoDeployTrigger: checksPass
             envVars:
-              - key: NODE_VERSION
-                value: 24.22.1
               - key: NODE_ENV
                 value: production
               - key: FAIRBUY_MODE

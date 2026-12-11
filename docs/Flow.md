@@ -22,7 +22,7 @@ sequenceDiagram
     autonumber
     actor User
     participant Frontend as Frontend (React)
-    participant Backend as Backend (Express + worker)
+    participant Backend as Backend (Spring Boot + worker)
     participant Database as Database (PostgreSQL)
     participant Cloudflare as Cloudflare (Workers AI)
     participant Meta as dev.meta.ai (Meta Model API)
