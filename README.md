@@ -4,11 +4,11 @@
 
 FairBuy is an AI shopping research application: describe what you need, refine your preferences, and compare source-backed products and seller offers. It helps you research a purchase; it does not handle checkout or payments. See the [shopping flow](docs/Flow.md).
 
-Built with React, TypeScript/Express, shared Zod contracts and PostgreSQL, using Meta Model API for conversations and web research. Cloudflare draft previews and Brave search are optional. It combines [Alberto’s demo](https://github.com/meta-hackers/fairbuy-alberto-demo) and [Alessandro’s demo](https://github.com/meta-hackers/fairbuy-alessandro-demo).
+Built with React, a Java 25 / Spring Boot 4.2.0 backend, shared TypeScript contracts for the frontend and PostgreSQL, using Meta Model API for conversations and web research. Cloudflare draft previews and Brave search are optional. It combines [Alberto’s demo](https://github.com/meta-hackers/fairbuy-alberto-demo) and [Alessandro’s demo](https://github.com/meta-hackers/fairbuy-alessandro-demo). The Java migration from the former Express backend is recorded in [Java migration](docs/JAVA_MIGRATION.md); both implementations share the same PostgreSQL snapshots.
 
 ## Quick start
 
-Use Node **24.22.1** (`.node-version`):
+Use Node **24.22.1** (`.node-version`) and JDK **25** (backend):
 
 ```bash
 npm ci

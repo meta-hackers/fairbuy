@@ -2,9 +2,15 @@
 
 This describes the implemented application. The original [proposal](PROPOSAL.md) is preserved as historical planning, not a list of shipped features.
 
+> Implementation note: the backend is now Java/Spring Boot under
+> `backend/src/main/java/com/fairbuy/` (see [Java migration](JAVA_MIGRATION.md)).
+> File paths below that refer to the former TypeScript layout
+> (`backend/src/...`, `packages/core/src/...`) describe the same modules in
+> their Java equivalents; behaviour and wire contracts are unchanged.
+
 ```mermaid
 flowchart LR
-  Browser[React + Vite] -->|same-origin cookie| API[Express API on Render]
+  Browser[React + Vite] -->|same-origin cookie| API[Spring Boot API on Render]
   API --> DB[(Supabase PostgreSQL)]
   API --> Ask[Ask / Configure / Learn interpretation]
   Ask --> Meta[Meta Model API Responses REST]
@@ -24,7 +30,7 @@ flowchart LR
 
 - **Alberto:** the Ask → Configure → Discovery ↔ Learn → Buy journey, restrained green visual language, editable brief, product reasons/trade-offs, Learn modal, Undo and read-only seller selection. Rebuilt around persistent API state, not the category-specific fixture router.
 - **Alessandro:** the Zod-validated shared contract, field-level provenance, unknown values, deterministic hard-constraint filtering and transparent ranking. Adapted to final listed prices, generic attributes and the supported ISO 4217 currency set.
-- **New:** real Meta Model API REST orchestration, optional Brave search, isolated anonymous sessions, PostgreSQL persistence/queue, source validation, cost guards, deployment and CI. The old NestJS/in-memory skeleton and client-side keyword interpreter are not parallel production engines. Express is intentionally the smaller same-origin hosting layer; Meta Model API remains the interpreter of confirmed shopping configuration. The optional Cloudflare classifier only produces provisional UI hints.
+- **New:** real Meta Model API REST orchestration, optional Brave search, isolated anonymous sessions, PostgreSQL persistence/queue, source validation, cost guards, deployment and CI. The old NestJS/in-memory skeleton and client-side keyword interpreter are not parallel production engines. The Java/Spring Boot backend is the same-origin hosting layer (see [Java migration](JAVA_MIGRATION.md)); Meta Model API remains the interpreter of confirmed shopping configuration. The optional Cloudflare classifier only produces provisional UI hints.
 
 ## Instant classifier
 
