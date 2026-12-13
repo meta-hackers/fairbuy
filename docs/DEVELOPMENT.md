@@ -4,7 +4,7 @@ Run all commands from the repository root. The live application requires Postgre
 
 ## Run locally
 
-Node **24.22.1** is the tested runtime ([`.node-version`](../.node-version)).
+Node **24.22.1** is the tested frontend runtime ([`.node-version`](../.node-version)); the backend needs JDK **25** (Spring Boot 4.2.0; Maven 3.9+ or `backend/mvnw`).
 
 ```bash
 npm ci
@@ -37,15 +37,15 @@ This explicitly uses a **scripted assistant and invented laptop catalog**, promi
 ### Build and verify
 
 ```bash
-npm run build
-npm test
+npm run build   # frontend (Vite) + backend fat jar (Maven, tests skipped)
+npm test        # TypeScript contract tests (packages/core) + Java JUnit suites
 npm run check:blueprint
 npx playwright install chromium
 npm run test:e2e
 npm audit
 ```
 
-To include database integration tests, set `TEST_DATABASE_URL` to a **dedicated test PostgreSQL database**. CI does this automatically. Browser tests run the compiled full stack in explicit demo mode on desktop and 390/320 px mobile viewports. API/provider tests use controlled HTTP mocks, not paid calls.
+To include database integration tests, set `TEST_DATABASE_URL` to a **dedicated test PostgreSQL database**. CI does this automatically. Browser tests run the compiled full stack (Java jar in explicit demo mode) on desktop and 390/320 px mobile viewports. API/provider tests use controlled HTTP mocks/local servers, not paid calls.
 
 For a production-style local server, `npm run build && npm start` serves everything on `PORT` from `.env` or the process environment, falling back to port 4000.
 

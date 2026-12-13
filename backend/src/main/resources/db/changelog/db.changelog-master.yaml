@@ -1,0 +1,92 @@
+# FairBuy database changelog (Liquibase).
+#
+# SQL changesets execute the verbatim migrations in db/migration/ as single
+# scripts (splitStatements: false) so DO $$ bodies and other multi-statement
+# content reach PostgreSQL intact; every statement in those files is
+# idempotent (IF NOT EXISTS / guarded DO blocks), which also makes the first
+# Liquibase run safe on databases created by the former TypeScript backend
+# or by the pre-Liquibase Java migrator.
+#
+# Custom changesets handle the two steps plain SQL cannot:
+#   003c  convert legacy shopping_sessions.data JSONB rows (after 003)
+#   007b  insert one baseline session_versions revision per pre-versioning
+#         session, preserving upgrade-time state (after 007)
+#   007c  drop the legacy data column once the baseline exists
+databaseChangeLog:
+  - changeSet:
+      id: 001-initial
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/001_initial.sql
+            splitStatements: false
+  - changeSet:
+      id: 002-backoffice
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/002_backoffice.sql
+            splitStatements: false
+  - changeSet:
+      id: 003-session-startup
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/003_session_startup.sql
+            splitStatements: false
+  - changeSet:
+      id: 003c-legacy-data-conversion
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.fairbuy.store.LegacyDataConversionChange
+  - changeSet:
+      id: 004-session-versions
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/004_session_versions.sql
+            splitStatements: false
+  - changeSet:
+      id: 005-source-catalog
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/005_source_catalog.sql
+            splitStatements: false
+  - changeSet:
+      id: 006-diagnostics
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/006_diagnostics.sql
+            splitStatements: false
+  - changeSet:
+      id: 007-seller-search
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - sqlFile:
+            path: db/migration/007_seller_search.sql
+            splitStatements: false
+  - changeSet:
+      id: 007b-baseline-revisions
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.fairbuy.store.BaselineRevisionsChange
+  - changeSet:
+      id: 007c-drop-legacy-data-column
+      author: fairbuy
+      runInTransaction: true
+      changes:
+        - customChange:
+            class: com.fairbuy.store.DropLegacyDataColumnChange

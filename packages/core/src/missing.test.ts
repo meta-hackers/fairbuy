@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DemoAIProvider } from '../../../backend/src/ai/demo';
+import { demoProducts } from './demo-fixture';
 import { EMPTY_CONFIG, rankProducts, type DiscoveryContext, type DiscoveryRound, type Product, type ShoppingSession } from './index';
 import { explainMissing, mentionsProduct } from './missing';
 
@@ -7,7 +7,7 @@ const context: DiscoveryContext = {
   sessionId: 's', discoverySessionId: 'r', initialRequest: 'Laptop', initialConfig: EMPTY_CONFIG,
   config: { ...EMPTY_CONFIG, category: 'laptop', purpose: 'coding', country: 'IT', budgetMax: 700, budgetHard: true }, previousProducts: [], discardedProducts: [], feedback: [],
 };
-const fixtures = (await new DemoAIProvider().discover(context)).products;
+const fixtures = demoProducts(context);
 // Live offers, as discovery stores them, so answers count retrieved pages.
 const catalog = fixtures.map(p => ({ ...p, offers: p.offers.map(o => ({ ...o, mode: 'live' as const })) }));
 const named = (name: string) => catalog.find(p => p.name === name)!;

@@ -7,3 +7,6 @@ playwright-report/
 test-results/
 coverage/
 *.log
+
+# Java build output
+backend/target/

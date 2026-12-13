@@ -1,0 +1,3389 @@
+[
+  {
+    "name": "boolean"
+  },
+  {
+    "name": "boolean[]"
+  },
+  {
+    "name": "com.fasterxml.jackson.annotation.JacksonAnnotation"
+  },
+  {
+    "name": "com.fasterxml.jackson.annotation.JsonIgnoreProperties"
+  },
+  {
+    "name": "com.fasterxml.jackson.annotation.JsonSubTypes"
+  },
+  {
+    "name": "com.fasterxml.jackson.annotation.JsonSubTypes$Type"
+  },
+  {
+    "name": "com.fasterxml.jackson.annotation.JsonTypeInfo"
+  },
+  {
+    "name": "com.fasterxml.jackson.annotation.JsonTypeInfo$Id"
+  },
+  {
+    "name": "com.fasterxml.jackson.databind.ObjectMapper"
+  },
+  {
+    "name": "com.fasterxml.jackson.dataformat.cbor.CBORFactory"
+  },
+  {
+    "name": "com.fasterxml.jackson.dataformat.smile.SmileFactory"
+  },
+  {
+    "name": "com.fasterxml.jackson.dataformat.xml.XmlMapper"
+  },
+  {
+    "name": "com.fasterxml.jackson.dataformat.yaml.YAMLFactory"
+  },
+  {
+    "name": "com.google.gson.Gson"
+  },
+  {
+    "name": "com.rometools.rome.feed.WireFeed"
+  },
+  {
+    "name": "com.sun.crypto.provider.AESCipher$General",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.ARCFOURCipher",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.ChaCha20Cipher$ChaCha20Poly1305",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.DESCipher",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.DESedeCipher",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.DHParameters",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.GaloisCounterMode$AESGCM",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.HKDFKeyDerivation$HKDFSHA384",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "javax.crypto.KDFParameters"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.HmacCore$HmacSHA256",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.HmacCore$HmacSHA384",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.PBKDF2Core$HmacSHA1",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.PBKDF2Core$HmacSHA224",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.PBKDF2Core$HmacSHA256",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.PBKDF2Core$HmacSHA384",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.PBKDF2Core$HmacSHA512",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.crypto.provider.TlsMasterSecretGenerator",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.sun.org.apache.xerces.internal.jaxp.SAXParserFactoryImpl",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.zaxxer.hikari.HikariConfig",
+    "fields": [
+      {
+        "name": "catalog"
+      },
+      {
+        "name": "connectionInitSql"
+      },
+      {
+        "name": "connectionTestQuery"
+      },
+      {
+        "name": "connectionTimeout"
+      },
+      {
+        "name": "credentials"
+      },
+      {
+        "name": "credentialsProvider"
+      },
+      {
+        "name": "credentialsProviderClassName"
+      },
+      {
+        "name": "dataSource"
+      },
+      {
+        "name": "dataSourceClassName"
+      },
+      {
+        "name": "dataSourceJndiName"
+      },
+      {
+        "name": "dataSourceProperties"
+      },
+      {
+        "name": "driverClassName"
+      },
+      {
+        "name": "exceptionOverride"
+      },
+      {
+        "name": "exceptionOverrideClassName"
+      },
+      {
+        "name": "healthCheckProperties"
+      },
+      {
+        "name": "healthCheckRegistry"
+      },
+      {
+        "name": "idleTimeout"
+      },
+      {
+        "name": "initializationFailTimeout"
+      },
+      {
+        "name": "isAllowPoolSuspension"
+      },
+      {
+        "name": "isAutoCommit"
+      },
+      {
+        "name": "isIsolateInternalQueries"
+      },
+      {
+        "name": "isReadOnly"
+      },
+      {
+        "name": "isRegisterMbeans"
+      },
+      {
+        "name": "jdbcUrl"
+      },
+      {
+        "name": "keepaliveTime"
+      },
+      {
+        "name": "leakDetectionThreshold"
+      },
+      {
+        "name": "maxLifetime"
+      },
+      {
+        "name": "maxPoolSize"
+      },
+      {
+        "name": "metricRegistry"
+      },
+      {
+        "name": "metricsTrackerFactory"
+      },
+      {
+        "name": "minIdle"
+      },
+      {
+        "name": "poolName"
+      },
+      {
+        "name": "scheduledExecutor"
+      },
+      {
+        "name": "schema"
+      },
+      {
+        "name": "sealed"
+      },
+      {
+        "name": "threadFactory"
+      },
+      {
+        "name": "transactionIsolationName"
+      },
+      {
+        "name": "unitTest"
+      },
+      {
+        "name": "validationTimeout"
+      }
+    ]
+  },
+  {
+    "name": "com.zaxxer.hikari.pool.PoolBase"
+  },
+  {
+    "name": "com.zaxxer.hikari.pool.PoolEntry"
+  },
+  {
+    "name": "groovy.lang.MetaClass"
+  },
+  {
+    "name": "int[]"
+  },
+  {
+    "name": "io.micrometer.context.ContextSnapshot"
+  },
+  {
+    "name": "io.micrometer.context.ContextSnapshotFactory"
+  },
+  {
+    "name": "io.micrometer.core.instrument.MeterRegistry"
+  },
+  {
+    "name": "io.micrometer.core.instrument.binder.tomcat.TomcatMetrics"
+  },
+  {
+    "name": "io.micrometer.observation.Observation"
+  },
+  {
+    "name": "io.reactivex.rxjava3.core.Flowable"
+  },
+  {
+    "name": "io.smallrye.mutiny.Multi"
+  },
+  {
+    "name": "jakarta.annotation.PostConstruct"
+  },
+  {
+    "name": "jakarta.annotation.PreDestroy"
+  },
+  {
+    "name": "jakarta.annotation.Resource"
+  },
+  {
+    "name": "jakarta.ejb.EJB"
+  },
+  {
+    "name": "jakarta.faces.context.FacesContext"
+  },
+  {
+    "name": "jakarta.inject.Inject"
+  },
+  {
+    "name": "jakarta.inject.Named"
+  },
+  {
+    "name": "jakarta.inject.Provider"
+  },
+  {
+    "name": "jakarta.inject.Qualifier"
+  },
+  {
+    "name": "jakarta.json.bind.Jsonb"
+  },
+  {
+    "name": "jakarta.persistence.EntityManagerFactory"
+  },
+  {
+    "name": "jakarta.persistence.Persistence"
+  },
+  {
+    "name": "jakarta.persistence.PersistenceContext"
+  },
+  {
+    "name": "jakarta.servlet.Filter"
+  },
+  {
+    "name": "jakarta.servlet.GenericFilter"
+  },
+  {
+    "name": "jakarta.servlet.GenericServlet"
+  },
+  {
+    "name": "jakarta.servlet.MultipartConfigElement"
+  },
+  {
+    "name": "jakarta.servlet.Servlet"
+  },
+  {
+    "name": "jakarta.servlet.ServletConfig"
+  },
+  {
+    "name": "jakarta.servlet.ServletContext"
+  },
+  {
+    "name": "jakarta.servlet.ServletRegistration"
+  },
+  {
+    "name": "jakarta.servlet.ServletRequest"
+  },
+  {
+    "name": "jakarta.servlet.http.HttpServlet"
+  },
+  {
+    "name": "jakarta.servlet.jsp.jstl.core.Config"
+  },
+  {
+    "name": "jakarta.transaction.Transaction"
+  },
+  {
+    "name": "jakarta.transaction.TransactionManager"
+  },
+  {
+    "name": "jakarta.validation.Validator"
+  },
+  {
+    "name": "jakarta.validation.ValidatorFactory"
+  },
+  {
+    "name": "jakarta.validation.bootstrap.GenericBootstrap"
+  },
+  {
+    "name": "jakarta.validation.executable.ExecutableValidator"
+  },
+  {
+    "name": "jakarta.xml.bind.Binder"
+  },
+  {
+    "name": "jakarta.xml.ws.WebServiceRef"
+  },
+  {
+    "name": "java.beans.Introspector"
+  },
+  {
+    "name": "java.beans.PropertyVetoException"
+  },
+  {
+    "name": "java.io.Closeable"
+  },
+  {
+    "name": "java.io.Serializable"
+  },
+  {
+    "name": "java.io.Serializable[]"
+  },
+  {
+    "name": "java.lang.Boolean",
+    "methods": [
+      {
+        "name": "getBoolean",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.lang.CharSequence[]"
+  },
+  {
+    "name": "java.lang.Class"
+  },
+  {
+    "name": "java.lang.ClassLoader",
+    "fields": [
+      {
+        "name": "classLoaderValueMap"
+      }
+    ]
+  },
+  {
+    "name": "java.lang.Class[]"
+  },
+  {
+    "name": "java.lang.Comparable[]"
+  },
+  {
+    "name": "java.lang.Iterable"
+  },
+  {
+    "name": "java.lang.Module"
+  },
+  {
+    "name": "java.lang.Object"
+  },
+  {
+    "name": "java.lang.ObjectBeanInfo"
+  },
+  {
+    "name": "java.lang.ObjectCustomizer"
+  },
+  {
+    "name": "java.lang.Object[]"
+  },
+  {
+    "name": "java.lang.SecurityManager",
+    "methods": [
+      {
+        "name": "checkPermission",
+        "parameterTypes": [
+          "java.security.Permission"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.lang.String"
+  },
+  {
+    "name": "java.lang.String[]"
+  },
+  {
+    "name": "java.lang.System",
+    "methods": [
+      {
+        "name": "getSecurityManager",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.Thread",
+    "methods": [
+      {
+        "name": "isVirtual",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.Thread$Builder"
+  },
+  {
+    "name": "java.lang.WrongThreadException"
+  },
+  {
+    "name": "java.lang.annotation.Annotation[]"
+  },
+  {
+    "name": "java.lang.annotation.Documented"
+  },
+  {
+    "name": "java.lang.annotation.Inherited"
+  },
+  {
+    "name": "java.lang.annotation.Repeatable"
+  },
+  {
+    "name": "java.lang.annotation.Retention"
+  },
+  {
+    "name": "java.lang.annotation.Target"
+  },
+  {
+    "name": "java.lang.constant.Constable"
+  },
+  {
+    "name": "java.lang.constant.Constable[]"
+  },
+  {
+    "name": "java.lang.constant.ConstantDesc[]"
+  },
+  {
+    "name": "java.lang.invoke.TypeDescriptor$OfField"
+  },
+  {
+    "name": "java.lang.reflect.AnnotatedElement"
+  },
+  {
+    "name": "java.lang.reflect.GenericDeclaration"
+  },
+  {
+    "name": "java.lang.reflect.ParameterizedType",
+    "methods": [
+      {
+        "name": "getActualTypeArguments",
+        "parameterTypes": []
+      },
+      {
+        "name": "getRawType",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.reflect.Type"
+  },
+  {
+    "name": "java.lang.reflect.WildcardType",
+    "methods": [
+      {
+        "name": "getLowerBounds",
+        "parameterTypes": []
+      },
+      {
+        "name": "getUpperBounds",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.net.UnixDomainSocketAddress"
+  },
+  {
+    "name": "java.security.AccessController",
+    "methods": [
+      {
+        "name": "doPrivileged",
+        "parameterTypes": [
+          "java.security.PrivilegedExceptionAction"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.security.AlgorithmParametersSpi"
+  },
+  {
+    "name": "java.security.KeyStoreSpi"
+  },
+  {
+    "name": "java.security.SecureClassLoader"
+  },
+  {
+    "name": "java.security.interfaces.ECPrivateKey"
+  },
+  {
+    "name": "java.security.interfaces.ECPublicKey"
+  },
+  {
+    "name": "java.security.interfaces.RSAPrivateKey"
+  },
+  {
+    "name": "java.security.interfaces.RSAPublicKey"
+  },
+  {
+    "name": "java.sql.Date"
+  },
+  {
+    "name": "java.sql.Driver"
+  },
+  {
+    "name": "java.sql.DriverManager"
+  },
+  {
+    "name": "java.sql.SQLException"
+  },
+  {
+    "name": "java.sql.Statement[]"
+  },
+  {
+    "name": "java.sql.Timestamp"
+  },
+  {
+    "name": "java.sql.Types",
+    "fields": [
+      {
+        "name": "ARRAY"
+      },
+      {
+        "name": "BIGINT"
+      },
+      {
+        "name": "BINARY"
+      },
+      {
+        "name": "BIT"
+      },
+      {
+        "name": "BLOB"
+      },
+      {
+        "name": "BOOLEAN"
+      },
+      {
+        "name": "CHAR"
+      },
+      {
+        "name": "CLOB"
+      },
+      {
+        "name": "DATALINK"
+      },
+      {
+        "name": "DATE"
+      },
+      {
+        "name": "DECIMAL"
+      },
+      {
+        "name": "DISTINCT"
+      },
+      {
+        "name": "DOUBLE"
+      },
+      {
+        "name": "FLOAT"
+      },
+      {
+        "name": "INTEGER"
+      },
+      {
+        "name": "JAVA_OBJECT"
+      },
+      {
+        "name": "LONGNVARCHAR"
+      },
+      {
+        "name": "LONGVARBINARY"
+      },
+      {
+        "name": "LONGVARCHAR"
+      },
+      {
+        "name": "NCHAR"
+      },
+      {
+        "name": "NCLOB"
+      },
+      {
+        "name": "NULL"
+      },
+      {
+        "name": "NUMERIC"
+      },
+      {
+        "name": "NVARCHAR"
+      },
+      {
+        "name": "OTHER"
+      },
+      {
+        "name": "REAL"
+      },
+      {
+        "name": "REF"
+      },
+      {
+        "name": "REF_CURSOR"
+      },
+      {
+        "name": "ROWID"
+      },
+      {
+        "name": "SMALLINT"
+      },
+      {
+        "name": "SQLXML"
+      },
+      {
+        "name": "STRUCT"
+      },
+      {
+        "name": "TIME"
+      },
+      {
+        "name": "TIMESTAMP"
+      },
+      {
+        "name": "TIMESTAMP_WITH_TIMEZONE"
+      },
+      {
+        "name": "TIME_WITH_TIMEZONE"
+      },
+      {
+        "name": "TINYINT"
+      },
+      {
+        "name": "VARBINARY"
+      },
+      {
+        "name": "VARCHAR"
+      }
+    ]
+  },
+  {
+    "name": "java.time.DurationEditor"
+  },
+  {
+    "name": "java.util.AbstractCollection"
+  },
+  {
+    "name": "java.util.AbstractMap"
+  },
+  {
+    "name": "java.util.ArrayList",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.util.Collection"
+  },
+  {
+    "name": "java.util.Enumeration"
+  },
+  {
+    "name": "java.util.HashSet",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.util.ImmutableCollections$AbstractImmutableCollection"
+  },
+  {
+    "name": "java.util.ImmutableCollections$AbstractImmutableList"
+  },
+  {
+    "name": "java.util.ImmutableCollections$AbstractImmutableMap"
+  },
+  {
+    "name": "java.util.ImmutableCollections$List12"
+  },
+  {
+    "name": "java.util.ImmutableCollections$ListN"
+  },
+  {
+    "name": "java.util.ImmutableCollections$MapN"
+  },
+  {
+    "name": "java.util.List"
+  },
+  {
+    "name": "java.util.Map"
+  },
+  {
+    "name": "java.util.RandomAccess"
+  },
+  {
+    "name": "java.util.SequencedCollection"
+  },
+  {
+    "name": "java.util.Set"
+  },
+  {
+    "name": "java.util.concurrent.Callable"
+  },
+  {
+    "name": "java.util.concurrent.ConcurrentHashMap",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.util.concurrent.Executor"
+  },
+  {
+    "name": "java.util.concurrent.ThreadFactory"
+  },
+  {
+    "name": "java.util.logging.LogManager"
+  },
+  {
+    "name": "java.util.logging.SimpleFormatter",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "javafx.beans.value.ObservableValue"
+  },
+  {
+    "name": "javax.money.MonetaryAmount"
+  },
+  {
+    "name": "javax.naming.InitialContext"
+  },
+  {
+    "name": "javax.net.ssl.SSLParameters"
+  },
+  {
+    "name": "javax.security.auth.Subject"
+  },
+  {
+    "name": "javax.sql.DataSource"
+  },
+  {
+    "name": "jdk.crac.management.CRaCMXBean"
+  },
+  {
+    "name": "jdk.internal.loader.BuiltinClassLoader"
+  },
+  {
+    "name": "jdk.internal.loader.ClassLoaders$AppClassLoader"
+  },
+  {
+    "name": "jdk.internal.loader.ClassLoaders$PlatformClassLoader"
+  },
+  {
+    "name": "jdk.internal.misc.Unsafe"
+  },
+  {
+    "name": "kotlin.Metadata"
+  },
+  {
+    "name": "kotlin.reflect.full.KClasses"
+  },
+  {
+    "name": "kotlinx.coroutines.reactor.MonoKt"
+  },
+  {
+    "name": "kotlinx.serialization.Serializable"
+  },
+  {
+    "name": "kotlinx.serialization.cbor.Cbor"
+  },
+  {
+    "name": "kotlinx.serialization.json.Json"
+  },
+  {
+    "name": "kotlinx.serialization.protobuf.ProtoBuf"
+  },
+  {
+    "name": "liquibase.AbstractExtensibleObject"
+  },
+  {
+    "name": "liquibase.AbstractExtensibleObjectBeanInfo"
+  },
+  {
+    "name": "liquibase.AbstractExtensibleObjectCustomizer"
+  },
+  {
+    "name": "liquibase.ExtensibleObject"
+  },
+  {
+    "name": "liquibase.GlobalConfiguration"
+  },
+  {
+    "name": "liquibase.analytics.AnalyticsFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.analytics.LiquibaseAnalyticsListener"
+  },
+  {
+    "name": "liquibase.analytics.NoOpAnalyticsListener"
+  },
+  {
+    "name": "liquibase.analytics.configuration.AnalyticsArgs"
+  },
+  {
+    "name": "liquibase.analytics.configuration.AnalyticsConfigurationFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.analytics.configuration.LiquibaseRemoteAnalyticsConfiguration"
+  },
+  {
+    "name": "liquibase.change.AbstractChange"
+  },
+  {
+    "name": "liquibase.change.AbstractChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.AbstractChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.AbstractSQLChange",
+    "methods": [
+      {
+        "name": "setSplitStatements",
+        "parameterTypes": [
+          "java.lang.Boolean"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "liquibase.change.AbstractSQLChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.AbstractSQLChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.AbstractTableChange"
+  },
+  {
+    "name": "liquibase.change.AbstractTableChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.AbstractTableChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.Change"
+  },
+  {
+    "name": "liquibase.change.ChangeFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.change.ChangeWithColumns"
+  },
+  {
+    "name": "liquibase.change.DatabaseChange"
+  },
+  {
+    "name": "liquibase.change.DbmsTargetedChange"
+  },
+  {
+    "name": "liquibase.change.ReplaceIfExists"
+  },
+  {
+    "name": "liquibase.change.core.AbstractModifyDataChange"
+  },
+  {
+    "name": "liquibase.change.core.AbstractModifyDataChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AbstractModifyDataChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddAutoIncrementChange"
+  },
+  {
+    "name": "liquibase.change.core.AddAutoIncrementChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddAutoIncrementChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddColumnChange"
+  },
+  {
+    "name": "liquibase.change.core.AddColumnChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddColumnChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddDefaultValueChange"
+  },
+  {
+    "name": "liquibase.change.core.AddDefaultValueChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddDefaultValueChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddForeignKeyConstraintChange"
+  },
+  {
+    "name": "liquibase.change.core.AddForeignKeyConstraintChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddForeignKeyConstraintChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddLookupTableChange"
+  },
+  {
+    "name": "liquibase.change.core.AddLookupTableChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddLookupTableChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddNotNullConstraintChange"
+  },
+  {
+    "name": "liquibase.change.core.AddNotNullConstraintChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddNotNullConstraintChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddPrimaryKeyChange"
+  },
+  {
+    "name": "liquibase.change.core.AddPrimaryKeyChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddPrimaryKeyChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AddUniqueConstraintChange"
+  },
+  {
+    "name": "liquibase.change.core.AddUniqueConstraintChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AddUniqueConstraintChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.AlterSequenceChange"
+  },
+  {
+    "name": "liquibase.change.core.AlterSequenceChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.AlterSequenceChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.CreateIndexChange"
+  },
+  {
+    "name": "liquibase.change.core.CreateIndexChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.CreateIndexChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.CreateProcedureChange"
+  },
+  {
+    "name": "liquibase.change.core.CreateProcedureChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.CreateProcedureChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.CreateSequenceChange"
+  },
+  {
+    "name": "liquibase.change.core.CreateSequenceChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.CreateSequenceChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.CreateTableChange"
+  },
+  {
+    "name": "liquibase.change.core.CreateTableChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.CreateTableChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.CreateViewChange"
+  },
+  {
+    "name": "liquibase.change.core.CreateViewChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.CreateViewChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DeleteDataChange"
+  },
+  {
+    "name": "liquibase.change.core.DeleteDataChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DeleteDataChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropAllForeignKeyConstraintsChange"
+  },
+  {
+    "name": "liquibase.change.core.DropAllForeignKeyConstraintsChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropAllForeignKeyConstraintsChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropColumnChange"
+  },
+  {
+    "name": "liquibase.change.core.DropColumnChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropColumnChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropDefaultValueChange"
+  },
+  {
+    "name": "liquibase.change.core.DropDefaultValueChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropDefaultValueChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropForeignKeyConstraintChange"
+  },
+  {
+    "name": "liquibase.change.core.DropForeignKeyConstraintChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropForeignKeyConstraintChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropIndexChange"
+  },
+  {
+    "name": "liquibase.change.core.DropIndexChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropIndexChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropNotNullConstraintChange"
+  },
+  {
+    "name": "liquibase.change.core.DropNotNullConstraintChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropNotNullConstraintChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropPrimaryKeyChange"
+  },
+  {
+    "name": "liquibase.change.core.DropPrimaryKeyChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropPrimaryKeyChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropProcedureChange"
+  },
+  {
+    "name": "liquibase.change.core.DropProcedureChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropProcedureChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropSequenceChange"
+  },
+  {
+    "name": "liquibase.change.core.DropSequenceChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropSequenceChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropTableChange"
+  },
+  {
+    "name": "liquibase.change.core.DropTableChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropTableChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropUniqueConstraintChange"
+  },
+  {
+    "name": "liquibase.change.core.DropUniqueConstraintChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropUniqueConstraintChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.DropViewChange"
+  },
+  {
+    "name": "liquibase.change.core.DropViewChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.DropViewChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.EmptyChange"
+  },
+  {
+    "name": "liquibase.change.core.EmptyChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.EmptyChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.ExecuteShellCommandChange"
+  },
+  {
+    "name": "liquibase.change.core.ExecuteShellCommandChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.ExecuteShellCommandChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.InsertDataChange"
+  },
+  {
+    "name": "liquibase.change.core.InsertDataChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.InsertDataChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.LoadDataChange"
+  },
+  {
+    "name": "liquibase.change.core.LoadDataChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.LoadDataChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.LoadUpdateDataChange"
+  },
+  {
+    "name": "liquibase.change.core.LoadUpdateDataChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.LoadUpdateDataChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.MergeColumnChange"
+  },
+  {
+    "name": "liquibase.change.core.MergeColumnChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.MergeColumnChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.ModifyDataTypeChange"
+  },
+  {
+    "name": "liquibase.change.core.ModifyDataTypeChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.ModifyDataTypeChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.OutputChange"
+  },
+  {
+    "name": "liquibase.change.core.OutputChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.OutputChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.RawSQLChange"
+  },
+  {
+    "name": "liquibase.change.core.RawSQLChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.RawSQLChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.RenameColumnChange"
+  },
+  {
+    "name": "liquibase.change.core.RenameColumnChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.RenameColumnChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.RenameSequenceChange"
+  },
+  {
+    "name": "liquibase.change.core.RenameSequenceChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.RenameSequenceChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.RenameTableChange"
+  },
+  {
+    "name": "liquibase.change.core.RenameTableChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.RenameTableChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.RenameViewChange"
+  },
+  {
+    "name": "liquibase.change.core.RenameViewChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.RenameViewChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.SQLFileChange",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      },
+      {
+        "name": "getPath",
+        "parameterTypes": []
+      },
+      {
+        "name": "setPath",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "liquibase.change.core.SQLFileChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.SQLFileChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.SetColumnRemarksChange"
+  },
+  {
+    "name": "liquibase.change.core.SetColumnRemarksChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.SetColumnRemarksChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.SetTableRemarksChange"
+  },
+  {
+    "name": "liquibase.change.core.SetTableRemarksChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.SetTableRemarksChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.StopChange"
+  },
+  {
+    "name": "liquibase.change.core.StopChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.StopChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.TagDatabaseChange"
+  },
+  {
+    "name": "liquibase.change.core.TagDatabaseChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.TagDatabaseChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.core.UpdateDataChange"
+  },
+  {
+    "name": "liquibase.change.core.UpdateDataChangeBeanInfo"
+  },
+  {
+    "name": "liquibase.change.core.UpdateDataChangeCustomizer"
+  },
+  {
+    "name": "liquibase.change.custom.CustomChangeWrapper",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.change.custom.CustomChangeWrapperBeanInfo"
+  },
+  {
+    "name": "liquibase.change.custom.CustomChangeWrapperCustomizer"
+  },
+  {
+    "name": "liquibase.changelog.ChangeLogHistoryServiceFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.changelog.FastCheckService",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.changelog.MockChangeLogHistoryService"
+  },
+  {
+    "name": "liquibase.changelog.StandardChangeLogHistoryService",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.changelog.visitor.StandardValidatingVisitorGenerator"
+  },
+  {
+    "name": "liquibase.changelog.visitor.ValidatingVisitorGeneratorFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.changeset.StandardChangeSetService"
+  },
+  {
+    "name": "liquibase.command.CommandFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.CalculateChecksumCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ChangelogSyncCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ChangelogSyncSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ChangelogSyncToTagCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ChangelogSyncToTagSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ClearChecksumsCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.DbDocCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.DiffChangelogCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.DiffCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.DropAllCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ExecuteSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.FutureRollbackCountSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.FutureRollbackFromTagSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.FutureRollbackSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.GenerateChangelogCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.HistoryCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.InternalSnapshotCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ListLocksCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.LpmCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.MarkNextChangesetRanCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.MarkNextChangesetRanSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ReleaseLocksCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.RollbackCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.RollbackCountCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.RollbackCountSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.RollbackSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.RollbackToDateCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.RollbackToDateSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.SnapshotCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.SnapshotReferenceCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.StartH2CommandStep"
+  },
+  {
+    "name": "liquibase.command.core.StatusCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.StopH2CommandStep"
+  },
+  {
+    "name": "liquibase.command.core.TagCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.TagExistsCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UnexpectedChangesetsCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UpdateCommandStep",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.UpdateCountCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UpdateCountSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UpdateSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UpdateTestingRollbackCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UpdateToTagCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.UpdateToTagSqlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.ValidateCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.ChangeExecListenerCommandStep",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.helpers.DatabaseChangelogCommandStep",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.helpers.DbUrlConnectionArgumentsCommandStep",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.helpers.DbUrlConnectionCommandStep",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.helpers.DiffArgumentsCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.DiffOutputControlCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.LockServiceCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.OutputWriterCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.PreCompareCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.ReferenceDatabaseOutputWriterCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.ReferenceDbUrlConnectionCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.helpers.ShowSummaryArgument",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.command.core.init.InitCopyCommandStep"
+  },
+  {
+    "name": "liquibase.command.core.init.InitProjectCommandStep"
+  },
+  {
+    "name": "liquibase.configuration.ConfiguredValueModifierFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.configuration.LiquibaseConfiguration",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.configuration.core.DeprecatedConfigurationValueProvider"
+  },
+  {
+    "name": "liquibase.configuration.core.EnvironmentValueProvider"
+  },
+  {
+    "name": "liquibase.configuration.core.ScopeValueProvider"
+  },
+  {
+    "name": "liquibase.configuration.core.SystemPropertyValueProvider"
+  },
+  {
+    "name": "liquibase.database.LiquibaseTableNamesFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.database.StandardLiquibaseTableNames"
+  },
+  {
+    "name": "liquibase.database.core.CockroachDatabase"
+  },
+  {
+    "name": "liquibase.database.core.DB2Database"
+  },
+  {
+    "name": "liquibase.database.core.Db2zDatabase"
+  },
+  {
+    "name": "liquibase.database.core.DerbyDatabase"
+  },
+  {
+    "name": "liquibase.database.core.EnterpriseDBDatabase"
+  },
+  {
+    "name": "liquibase.database.core.FirebirdDatabase"
+  },
+  {
+    "name": "liquibase.database.core.H2Database"
+  },
+  {
+    "name": "liquibase.database.core.HsqlDatabase"
+  },
+  {
+    "name": "liquibase.database.core.InformixDatabase"
+  },
+  {
+    "name": "liquibase.database.core.Ingres9Database"
+  },
+  {
+    "name": "liquibase.database.core.MSSQLDatabase"
+  },
+  {
+    "name": "liquibase.database.core.MSSQLDatabase$SpecificConfiguration"
+  },
+  {
+    "name": "liquibase.database.core.MariaDBDatabase"
+  },
+  {
+    "name": "liquibase.database.core.MockDatabase"
+  },
+  {
+    "name": "liquibase.database.core.MySQLDatabase"
+  },
+  {
+    "name": "liquibase.database.core.OracleDatabase"
+  },
+  {
+    "name": "liquibase.database.core.PostgresDatabase",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.database.core.SQLiteDatabase"
+  },
+  {
+    "name": "liquibase.database.core.SnowflakeDatabase"
+  },
+  {
+    "name": "liquibase.database.core.SybaseASADatabase"
+  },
+  {
+    "name": "liquibase.database.core.SybaseDatabase"
+  },
+  {
+    "name": "liquibase.database.core.UnsupportedDatabase"
+  },
+  {
+    "name": "liquibase.database.jvm.JdbcConnectionPatterns"
+  },
+  {
+    "name": "liquibase.datatype.core.BigIntType"
+  },
+  {
+    "name": "liquibase.datatype.core.BinaryTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.BlobType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.BooleanType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.CharType"
+  },
+  {
+    "name": "liquibase.datatype.core.ClobType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.ClobTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.CurrencyType"
+  },
+  {
+    "name": "liquibase.datatype.core.DatabaseFunctionType"
+  },
+  {
+    "name": "liquibase.datatype.core.DateTimeType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.DateType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.DateTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.DecimalType"
+  },
+  {
+    "name": "liquibase.datatype.core.DoubleDataTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.DoubleType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.FloatType"
+  },
+  {
+    "name": "liquibase.datatype.core.IntType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.MediumIntType"
+  },
+  {
+    "name": "liquibase.datatype.core.NCharType"
+  },
+  {
+    "name": "liquibase.datatype.core.NVarcharType"
+  },
+  {
+    "name": "liquibase.datatype.core.NumberType"
+  },
+  {
+    "name": "liquibase.datatype.core.SmallIntType"
+  },
+  {
+    "name": "liquibase.datatype.core.TextDataTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.TimeType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.TimeTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.TimestampNTZTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.TimestampType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.TimestampTypeSnowflake",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.TinyIntType"
+  },
+  {
+    "name": "liquibase.datatype.core.UUIDType"
+  },
+  {
+    "name": "liquibase.datatype.core.UnknownType"
+  },
+  {
+    "name": "liquibase.datatype.core.VarcharType",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.datatype.core.XMLType"
+  },
+  {
+    "name": "liquibase.diff.compare.core.CatalogComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.ColumnComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.DefaultDatabaseObjectComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.ForeignKeyComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.IndexComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.MSSQLViewComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.PrimaryKeyComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.SchemaComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.TableComparator"
+  },
+  {
+    "name": "liquibase.diff.compare.core.UniqueConstraintComparator"
+  },
+  {
+    "name": "liquibase.executor.ExecutorService",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.executor.jvm.JdbcExecutor",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.executor.jvm.SnowflakeJdbcExecutor"
+  },
+  {
+    "name": "liquibase.integration.commandline.LiquibaseCommandLineConfiguration"
+  },
+  {
+    "name": "liquibase.integration.spring.SpringLiquibase"
+  },
+  {
+    "name": "liquibase.license.LicenseServiceFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.license.LicenseTrackingArgs"
+  },
+  {
+    "name": "liquibase.license.OSSLicenseService"
+  },
+  {
+    "name": "liquibase.lockservice.LockServiceImpl"
+  },
+  {
+    "name": "liquibase.lockservice.MockLockService"
+  },
+  {
+    "name": "liquibase.lockservice.OfflineLockService"
+  },
+  {
+    "name": "liquibase.lockservice.StandardLockService",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.logging.core.BufferedLogService"
+  },
+  {
+    "name": "liquibase.logging.core.CompositeLogService"
+  },
+  {
+    "name": "liquibase.logging.core.DefaultLoggerConfiguration"
+  },
+  {
+    "name": "liquibase.logging.core.JavaLogService"
+  },
+  {
+    "name": "liquibase.logging.core.LogServiceFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.logging.mdc.MdcManagerFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.logging.mdc.NoOpMdcManager"
+  },
+  {
+    "name": "liquibase.parser.ChangeLogParserConfiguration"
+  },
+  {
+    "name": "liquibase.parser.SqlParserFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.parser.core.formattedsql.FormattedSqlChangeLogParser"
+  },
+  {
+    "name": "liquibase.parser.core.json.JsonChangeLogParser"
+  },
+  {
+    "name": "liquibase.parser.core.sql.SqlChangeLogParser"
+  },
+  {
+    "name": "liquibase.parser.core.xml.XMLChangeLogSAXParser"
+  },
+  {
+    "name": "liquibase.parser.core.yaml.YamlChangeLogParser"
+  },
+  {
+    "name": "liquibase.plugin.AbstractPlugin"
+  },
+  {
+    "name": "liquibase.plugin.AbstractPluginBeanInfo"
+  },
+  {
+    "name": "liquibase.plugin.AbstractPluginCustomizer"
+  },
+  {
+    "name": "liquibase.plugin.Plugin"
+  },
+  {
+    "name": "liquibase.report.ShowSummaryGeneratorFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "liquibase.report.StandardShowSummaryGenerator"
+  },
+  {
+    "name": "liquibase.serializer.LiquibaseSerializable"
+  },
+  {
+    "name": "liquibase.servicelocator.StandardServiceLocator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.CatalogSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.ColumnSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.ColumnSnapshotGeneratorH2"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.ColumnSnapshotGeneratorInformix"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.ColumnSnapshotGeneratorOracle"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.DataSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.ForeignKeySnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.IndexSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.PrimaryKeySnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.SchemaSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.SchemaSnapshotGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.SequenceSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.SequenceSnapshotGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.TableSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.UniqueConstraintSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.UniqueConstraintSnapshotGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.snapshot.jvm.ViewSnapshotGenerator"
+  },
+  {
+    "name": "liquibase.sql.SqlConfiguration"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddAutoIncrementGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddAutoIncrementGeneratorDB2"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddAutoIncrementGeneratorHsqlH2"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddAutoIncrementGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddAutoIncrementGeneratorMySQL"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddAutoIncrementGeneratorSQLite"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddColumnGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddColumnGeneratorDefaultClauseBeforeNotNull"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddColumnGeneratorSQLite"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorDerby"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorHsqldb"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorMSSQL"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorMySQL"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorOracle"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorPostgres"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorSQLite"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorSybase"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddDefaultValueGeneratorSybaseASA"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddForeignKeyConstraintGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddPrimaryKeyGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddPrimaryKeyGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddUniqueConstraintGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddUniqueConstraintGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AddUniqueConstraintGeneratorTDS"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.AlterSequenceGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.BatchDmlExecutablePreparedStatementGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.ClearDatabaseChangeLogTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CommentGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CopyRowsGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateDatabaseChangeLogLockTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateDatabaseChangeLogTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateDatabaseChangeLogTableGeneratorSybase"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateIndexGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateIndexGeneratorFirebird"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateIndexGeneratorPostgres"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateProcedureGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateSequenceGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateSequenceGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateTableGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateViewGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.CreateViewGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DeleteGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropColumnGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropDefaultValueGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropDefaultValueGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropForeignKeyConstraintGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropIndexGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropPrimaryKeyGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropProcedureGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropProcedureGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropSequenceGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropUniqueConstraintGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.DropViewGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetNextChangeSetSequenceValueGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorDB2"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorDerby"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorFirebird"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorHsql"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorMSSQL"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorOracle"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorPostgres"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorSybase"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.GetViewDefinitionGeneratorSybaseASA"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InitializeDatabaseChangeLogLockTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertDataChangeGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorDB2"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorH2"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorHsql"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorInformix"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorMSSQL"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorMySQL"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorOracle"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorPostgres"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorSQLite"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertOrUpdateGeneratorSybaseASA"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.InsertSetGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.LockDatabaseChangeLogGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.MarkChangeSetRanGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.ModifyDataTypeGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RawParameterizedSqlGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RawSqlGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.ReindexGeneratorSQLite"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RemoveChangeSetRanStatusGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RenameColumnGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RenameSequenceGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RenameTableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RenameTableGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RenameViewGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RenameViewGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.ReorganizeTableGeneratorDB2"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.RuntimeGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SelectFromDatabaseChangeLogGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SelectFromDatabaseChangeLogLockGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SetColumnRemarksGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SetColumnRemarksGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SetNullableGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SetTableRemarksGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SetTableRemarksGeneratorSnowflake"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.SetViewRemarksGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.StoredProcedureGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.TableIsEmptyGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.TableRowCountGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.TagDatabaseGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.UnlockDatabaseChangeLogGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.UpdateChangeSetChecksumGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.UpdateChangeSetFilenameGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.UpdateDataChangeGenerator"
+  },
+  {
+    "name": "liquibase.sqlgenerator.core.UpdateGenerator"
+  },
+  {
+    "name": "liquibase.util.StandardSqlParser"
+  },
+  {
+    "name": "org.apache.catalina.core.ApplicationContextFacade"
+  },
+  {
+    "name": "org.apache.catalina.loader.JdbcLeakPrevention",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      },
+      {
+        "name": "clearJdbcDriverRegistrations",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.apache.catalina.startup.Tomcat"
+  },
+  {
+    "name": "org.apache.catalina.util.CharsetMapper",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.apache.commons.logging.LogFactory"
+  },
+  {
+    "name": "org.apache.commons.logging.impl.Slf4jLogFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.apache.commons.logging.impl.WeakHashtable",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.apache.coyote.AbstractProtocol",
+    "methods": [
+      {
+        "name": "getAddress",
+        "parameterTypes": []
+      },
+      {
+        "name": "getProperty",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "setPort",
+        "parameterTypes": [
+          "int"
+        ]
+      },
+      {
+        "name": "setProperty",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.apache.coyote.UpgradeProtocol"
+  },
+  {
+    "name": "org.apache.coyote.http11.AbstractHttp11Protocol",
+    "methods": [
+      {
+        "name": "isSSLEnabled",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.apache.coyote.http11.Http11NioProtocol"
+  },
+  {
+    "name": "org.apache.el.ExpressionFactoryImpl",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.apache.jasper.compiler.JspConfig"
+  },
+  {
+    "name": "org.apache.jasper.servlet.JspServlet"
+  },
+  {
+    "name": "org.apache.logging.log4j.core.impl.Log4jContextFactory"
+  },
+  {
+    "name": "org.apache.logging.log4j.util.EnvironmentPropertySource"
+  },
+  {
+    "name": "org.apache.logging.log4j.util.SystemPropertiesPropertySource"
+  },
+  {
+    "name": "org.apache.logging.slf4j.SLF4JProvider"
+  },
+  {
+    "name": "org.apache.tomcat.util.net.AbstractEndpoint",
+    "methods": [
+      {
+        "name": "setBindOnInit",
+        "parameterTypes": [
+          "boolean"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.apache.tomcat.util.net.NioEndpoint"
+  },
+  {
+    "name": "org.apache.tomcat.websocket.server.WsFilter"
+  },
+  {
+    "name": "org.apache.tomcat.websocket.server.WsSci"
+  },
+  {
+    "name": "org.aspectj.weaver.Advice"
+  },
+  {
+    "name": "org.crac.Core"
+  },
+  {
+    "name": "org.eclipse.core.runtime.FileLocator"
+  },
+  {
+    "name": "org.graalvm.nativeimage.ImageInfo",
+    "methods": [
+      {
+        "name": "inImageCode",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.hibernate.validator.HibernateValidator"
+  },
+  {
+    "name": "org.hibernate.validator.internal.engine.AbstractConfigurationImpl",
+    "methods": [
+      {
+        "name": "externalClassLoader",
+        "parameterTypes": [
+          "java.lang.ClassLoader"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.hibernate.validator.internal.engine.ConfigurationImpl"
+  },
+  {
+    "name": "org.hibernate.validator.internal.util.logging.Log_$logger",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.jboss.logging.Logger"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.hibernate.validator.internal.util.logging.Messages_$bundle",
+    "fields": [
+      {
+        "name": "INSTANCE"
+      }
+    ]
+  },
+  {
+    "name": "org.hibernate.validator.internal.util.logging.Messages_$bundle_en"
+  },
+  {
+    "name": "org.hibernate.validator.internal.util.logging.Messages_$bundle_en_US"
+  },
+  {
+    "name": "org.jboss.logging.Logger"
+  },
+  {
+    "name": "org.joda.time.ReadableInstant"
+  },
+  {
+    "name": "org.osgi.framework.FrameworkUtil"
+  },
+  {
+    "name": "org.postgresql.Driver"
+  },
+  {
+    "name": "org.postgresql.core.QueryExecutorCloseAction"
+  },
+  {
+    "name": "org.postgresql.jdbc.PgStatement"
+  },
+  {
+    "name": "org.reactivestreams.Publisher"
+  },
+  {
+    "name": "org.slf4j.bridge.SLF4JBridgeHandler"
+  },
+  {
+    "name": "org.slf4j.helpers.Log4jLoggerFactory"
+  },
+  {
+    "name": "org.slf4j.spi.LocationAwareLogger"
+  },
+  {
+    "name": "org.webjars.WebJarAssetLocator"
+  },
+  {
+    "name": "org.webjars.WebJarVersionLocator"
+  },
+  {
+    "name": "org.yaml.snakeyaml.Yaml"
+  },
+  {
+    "name": "reactor.core.publisher.Flux"
+  },
+  {
+    "name": "reactor.core.publisher.Mono"
+  },
+  {
+    "name": "sun.management.VMManagementImpl",
+    "fields": [
+      {
+        "name": "compTimeMonitoringSupport"
+      },
+      {
+        "name": "currentThreadCpuTimeSupport"
+      },
+      {
+        "name": "objectMonitorUsageSupport"
+      },
+      {
+        "name": "otherThreadCpuTimeSupport"
+      },
+      {
+        "name": "remoteDiagnosticCommandsSupport"
+      },
+      {
+        "name": "synchronizerUsageSupport"
+      },
+      {
+        "name": "threadAllocatedMemorySupport"
+      },
+      {
+        "name": "threadContentionMonitoringSupport"
+      }
+    ]
+  },
+  {
+    "name": "sun.security.pkcs12.PKCS12KeyStore",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.pkcs12.PKCS12KeyStore$DualFormatPKCS12",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.DSA$SHA224withDSA",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.DSA$SHA256withDSA",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.JavaKeyStore$DualFormatJKS",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.JavaKeyStore$JKS",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.MD5",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.NativePRNG",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.security.SecureRandomParameters"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.SHA",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.SHA2$SHA224",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.SHA2$SHA256",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.SHA5$SHA384",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.SHA5$SHA512",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.X509Factory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.certpath.PKIXCertPathValidator",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.rsa.PSSParameters",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.rsa.RSAKeyFactory$Legacy",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.rsa.RSAPSSSignature",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.rsa.RSASignature$SHA224withRSA",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.rsa.RSASignature$SHA256withRSA",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.ssl.KeyManagerFactoryImpl$SunX509",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.ssl.SSLContextImpl$DefaultSSLContext",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.ssl.SSLContextImpl$TLSContext",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.ssl.TrustManagerFactoryImpl$PKIXFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.AuthorityInfoAccessExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.AuthorityKeyIdentifierExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.BasicConstraintsExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.CRLDistributionPointsExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.CertificatePoliciesExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.ExtendedKeyUsageExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.KeyUsageExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.NetscapeCertTypeExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.PrivateKeyUsageExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.SubjectAlternativeNameExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.x509.SubjectKeyIdentifierExtension",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.text.resources.cldr.FormatData"
+  },
+  {
+    "name": "sun.text.resources.cldr.FormatData_en"
+  },
+  {
+    "name": "sun.text.resources.cldr.FormatData_en_US"
+  },
+  {
+    "name": "sun.util.resources.cldr.CalendarData"
+  },
+  {
+    "name": "sun.util.resources.cldr.TimeZoneNames"
+  },
+  {
+    "name": "sun.util.resources.cldr.TimeZoneNames_en"
+  },
+  {
+    "name": "sun.util.resources.cldr.TimeZoneNames_en_US"
+  },
+  {
+    "name": "tools.jackson.core.TokenStreamFactory"
+  },
+  {
+    "name": "tools.jackson.core.TreeCodec"
+  },
+  {
+    "name": "tools.jackson.core.Versioned"
+  },
+  {
+    "name": "tools.jackson.core.base.DecorableTSFactory"
+  },
+  {
+    "name": "tools.jackson.core.base.TextualTSFactory"
+  },
+  {
+    "name": "tools.jackson.core.json.JsonFactory"
+  },
+  {
+    "name": "tools.jackson.core.util.Snapshottable"
+  },
+  {
+    "name": "tools.jackson.databind.JacksonModule"
+  },
+  {
+    "name": "tools.jackson.databind.ObjectMapper"
+  },
+  {
+    "name": "tools.jackson.databind.cfg.MapperBuilder"
+  },
+  {
+    "name": "tools.jackson.databind.deser.Deserializers[]"
+  },
+  {
+    "name": "tools.jackson.databind.deser.KeyDeserializers[]"
+  },
+  {
+    "name": "tools.jackson.databind.deser.ValueInstantiators[]"
+  },
+  {
+    "name": "tools.jackson.databind.json.JsonMapper"
+  },
+  {
+    "name": "tools.jackson.databind.json.JsonMapper$Builder"
+  },
+  {
+    "name": "tools.jackson.databind.module.SimpleModule"
+  },
+  {
+    "name": "tools.jackson.databind.ser.Serializers[]"
+  },
+  {
+    "name": "tools.jackson.dataformat.cbor.CBORMapper"
+  },
+  {
+    "name": "tools.jackson.dataformat.smile.SmileMapper"
+  },
+  {
+    "name": "tools.jackson.dataformat.xml.XmlMapper"
+  },
+  {
+    "name": "tools.jackson.dataformat.yaml.YAMLMapper"
+  }
+]
