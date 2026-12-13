@@ -19,6 +19,7 @@
 
   <properties>
     <java.version>25</java.version>
+    <start-class>com.fairbuy.FairBuyApplication</start-class>
     <httpclient5.version>5.6.6</httpclient5.version>
     <bouncycastle.version>1.80</bouncycastle.version>
   </properties>
@@ -76,6 +77,29 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <!-- GraalVM native-image support. Version (1.1.18) and, with -Pnative, the
+           process-aot / add-reachability-metadata executions come from
+           spring-boot-starter-parent's native profile. Plain `mvn package`
+           (JVM jar) is unaffected; build the executable with:
+             ./mvnw -Pnative native:compile -DskipTests
+           Requires a GraalVM JDK 25 (native-image) on JAVA_HOME/PATH; Render
+           builds it in the ghcr.io/graalvm/native-image-community:25 stage of
+           Dockerfile.native. -->
+      <plugin>
+        <groupId>org.graalvm.buildtools</groupId>
+        <artifactId>native-maven-plugin</artifactId>
+        <configuration>
+          <buildArgs>
+            <!-- Cap the native-image builder heap independently of Maven's heap. -->
+            <buildArg>-J-Xmx6g</buildArg>
+            <!-- Only libc/libm are linked dynamically: the binary runs on a
+                 slim glibc runtime without libstdc++/zlib (see
+                 Dockerfile.native). Enable http/https for java.net.http. -->
+            <buildArg>-H:+StaticExecutableWithDynamicLibC</buildArg>
+            <buildArg>-H:EnableURLProtocols=http,https</buildArg>
+          </buildArgs>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

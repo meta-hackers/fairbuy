@@ -1,5 +1,8 @@
 package com.fairbuy.core;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -12,7 +15,8 @@ public final class Validators {
   private Validators() {}
 
   public static class InvalidInput extends AppError {
-    public InvalidInput(String msg) { super(400, "Some input is invalid or too long. Please review it.", "INVALID_INPUT"); }
+    public static final String MESSAGE = "Some input is invalid or too long. Please review it.";
+    public InvalidInput(String msg) { super(400, MESSAGE, "INVALID_INPUT"); }
   }
 
   public static class InvalidData extends AppError {
@@ -74,26 +78,9 @@ public final class Validators {
     return asCurrency(v);
   }
 
-  // ---- HTTP inputs ----
-
-  public static String messageInput(JsonNode body) {
-    strictKeys(body, Set.of("message"));
-    return asTrimmedString(req(body, "message"), 1, 3000);
-  }
-
-  public static String instantInput(JsonNode body) {
-    strictKeys(body, Set.of("text"));
-    return asTrimmedString(req(body, "text"), 3, 3000);
-  }
-
-  public record LearnInput(String productId, String reason) {}
-
-  public static LearnInput learnInput(JsonNode body) {
-    strictKeys(body, Set.of("productId", "reason"));
-    JsonNode pid = req(body, "productId");
-    String productId = pid.isNull() ? null : asString(pid, 0, 100);
-    String reason = asTrimmedString(req(body, "reason"), 1, 2000);
-    return new LearnInput(productId, reason);
+  public record LearnInput(@JsonProperty(required = true) @Size(max = 100) String productId,
+                           @NotEmpty @Size(max = 2000) String reason) {
+    public LearnInput { if (reason != null) reason = reason.trim(); }
   }
 
   public static void requireUuid(String value) {
@@ -101,91 +88,9 @@ public final class Validators {
     catch (Exception e) { throw new InvalidInput("uuid"); }
   }
 
-  public static String uuidString(JsonNode v) {
-    String s = asString(v, 1, 100);
-    requireUuid(s);
-    return s;
-  }
-
   public static String productIdParam(String v) {
     if (v == null || v.isBlank() || v.length() > 100) throw new InvalidInput("productId");
     return v;
-  }
-
-  public record LocationInput(ShoppingLocation location, boolean onlyIfMissing) {}
-
-  public static LocationInput locationInput(JsonNode body, boolean allowOnlyIfMissing) {
-    if (allowOnlyIfMissing) strictKeys(body, Set.of("country", "city", "currency", "onlyIfMissing"));
-    else strictKeys(body, Set.of("country", "city", "currency"));
-    ShoppingLocation loc = shoppingLocation(body);
-    boolean only = false;
-    if (allowOnlyIfMissing && body.get("onlyIfMissing") != null) only = asBool(body.get("onlyIfMissing"));
-    return new LocationInput(loc, only);
-  }
-
-  public static ShoppingLocation shoppingLocation(JsonNode body) {
-    String country = asString(req(body, "country"), 2, 2);
-    if (!country.matches("^[A-Z]{2}$")) throw new InvalidInput("country");
-    JsonNode cityNode = req(body, "city");
-    String city = cityNode.isNull() ? null : asString(cityNode, 0, Integer.MAX_VALUE).trim();
-    if (city != null && city.length() > 120) throw new InvalidInput("city");
-    String currency = asNullableCurrency(req(body, "currency"));
-    return new ShoppingLocation(country, city, currency);
-  }
-
-  public static ShoppingLocation optionalLocation(JsonNode body) {
-    // body may be null/{} or {location: ShoppingLocation}
-    if (body == null || body.isNull()) return null;
-    strictKeys(body, Set.of("location"));
-    JsonNode loc = body.get("location");
-    if (loc == null || loc.isNull()) return null;
-    return locationInput(loc, false).location();
-  }
-
-  public static double[] coordinates(JsonNode body) {
-    strictKeys(body, Set.of("latitude", "longitude"));
-    double lat = asNumber(req(body, "latitude"));
-    double lon = asNumber(req(body, "longitude"));
-    if (lat < -90 || lat > 90 || lon < -180 || lon > 180) throw new InvalidInput("coordinates range");
-    return new double[]{lat, lon};
-  }
-
-  public static String tokenInput(JsonNode body) {
-    // TS: z.object({token}) non-strict
-    return asString(req(body, "token"), 1, 500);
-  }
-
-  public static String stageInput(JsonNode body) {
-    strictKeys(body, Set.of("stage"));
-    String s = asString(req(body, "stage"), 1, 20);
-    if (!Set.of("ask", "configure", "discovery", "buy").contains(s)) throw new InvalidInput("stage");
-    return s;
-  }
-
-  public static String queryInput(JsonNode body) {
-    strictKeys(body, Set.of("query"));
-    return asTrimmedString(req(body, "query"), 2, 120);
-  }
-
-  public static String productIdInput(JsonNode body) {
-    strictKeys(body, Set.of("productId"));
-    return asString(req(body, "productId"), 1, 100);
-  }
-
-  public static String productIdInputLoose(JsonNode body) {
-    // TS select endpoint: z.object({productId}) non-strict
-    return asString(req(body, "productId"), 1, 100);
-  }
-
-  public static String confirmSessionId(JsonNode body) {
-    strictKeys(body, Set.of("confirmSessionId"));
-    return uuidString(req(body, "confirmSessionId"));
-  }
-
-  public record AdminLogin(String username, String password) {}
-
-  public static AdminLogin adminLogin(JsonNode body) {
-    return new AdminLogin(asString(req(body, "username"), 1, 80), asString(req(body, "password"), 1, 500));
   }
 
   // ---- ShoppingConfig ----
@@ -468,51 +373,5 @@ public final class Validators {
     out.clarification = clar.isNull() ? null : asString(clar, 1, 180);
     strictKeys(node, Set.of("category", "budget", "condition", "requirements", "clarification"));
     return out;
-  }
-
-  // ---- client diagnostics events ----
-
-  public record ClientEvent(String kind, String traceId, String sessionId, String productId,
-                              String errorType, String asset, Integer line, Integer column,
-                              java.util.Map<String, Object> details) {}
-
-  public static ClientEvent clientEvent(JsonNode body) {
-    String kind = asString(req(body, "kind"), 1, 40);
-    if ("image_unavailable".equals(kind)) {
-      strictKeys(body, Set.of("kind", "traceId", "sessionId", "productId"));
-      String traceId = body.get("traceId") != null && !body.get("traceId").isNull() ? uuidString(body.get("traceId")) : null;
-      String sessionId = uuidString(req(body, "sessionId"));
-      String productId = asString(req(body, "productId"), 1, 100);
-      if (!productId.matches("^[\\w-]+$")) throw new InvalidInput("productId");
-      return new ClientEvent(kind, traceId, sessionId, productId, null, null, null, null, java.util.Map.of());
-    }
-    if ("runtime_error".equals(kind) || "unhandled_rejection".equals(kind)) {
-      strictKeys(body, Set.of("kind", "traceId", "sessionId", "errorType", "asset", "line", "column"));
-      String traceId = body.get("traceId") != null && !body.get("traceId").isNull() ? uuidString(body.get("traceId")) : null;
-      String sessionId = (body.get("sessionId") != null && !body.get("sessionId").isNull()) ? uuidString(body.get("sessionId")) : null;
-      String errorType = asString(req(body, "errorType"), 1, 40);
-      if (!Set.of("Error", "TypeError", "ReferenceError", "SyntaxError", "RangeError", "UnknownError").contains(errorType)) {
-        throw new InvalidInput("errorType");
-      }
-      java.util.Map<String, Object> details = new java.util.LinkedHashMap<>();
-      details.put("errorType", errorType);
-      JsonNode asset = body.get("asset");
-      if (asset != null && !asset.isNull()) {
-        String a = asString(asset, 0, 150);
-        if (!a.matches("^/assets/[\\w.-]+\\.js$")) throw new InvalidInput("asset");
-        details.put("asset", a);
-      }
-      for (String f : List.of("line", "column")) {
-        JsonNode v = body.get(f);
-        if (v != null && !v.isNull()) {
-          if (!v.isNumber() || !v.isIntegralNumber()) throw new InvalidInput(f);
-          long n = v.longValue();
-          if (n < 0 || n > 10_000_000) throw new InvalidInput(f);
-          details.put(f, (int) n);
-        }
-      }
-      return new ClientEvent(kind, traceId, sessionId, null, errorType, null, null, null, details);
-    }
-    throw new InvalidInput("kind");
   }
 }

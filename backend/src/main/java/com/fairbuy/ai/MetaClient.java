@@ -51,10 +51,10 @@ public class MetaClient {
   }
 
   public void ensureConfigured() {
-    if (config.MODEL_API_KEY == null || config.MODEL_API_KEY.isBlank()) {
+    if (config.modelApiKey() == null || config.modelApiKey().isBlank()) {
       throw new AppError(503, "Add MODEL_API_KEY in Render to enable the AI assistant. No demo results have been substituted.", "AI_NOT_CONFIGURED");
     }
-    if ("brave".equals(config.SEARCH_PROVIDER) && (config.BRAVE_API_KEY == null || config.BRAVE_API_KEY.isBlank())) {
+    if ("brave".equals(config.searchProvider()) && (config.braveApiKey() == null || config.braveApiKey().isBlank())) {
       throw new AppError(503, "Add BRAVE_API_KEY or set SEARCH_PROVIDER=meta.", "SEARCH_NOT_CONFIGURED");
     }
   }
@@ -70,7 +70,7 @@ public class MetaClient {
       ResponseResult result = responseTracked(model, instructions, input, extra, onText,
           (status, usage) -> {
             reported[0] = true;
-            UsageStore.recordUsage("meta", model, operation, status, System.currentTimeMillis() - started, usage, config.AI_PRICE_TABLE);
+            UsageStore.recordUsage("meta", model, operation, status, System.currentTimeMillis() - started, usage, config.aiPriceTable().entries());
           }, cancelled);
       return result;
     } finally {
@@ -98,7 +98,7 @@ public class MetaClient {
     }
     HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint))
         .timeout(Duration.ofMinutes(10))
-        .header("Authorization", "Bearer " + config.MODEL_API_KEY)
+        .header("Authorization", "Bearer " + config.modelApiKey())
         .header("Content-Type", "application/json")
         .POST(HttpRequest.BodyPublishers.ofString(JsonUtils.write(body)))
         .build();
@@ -276,7 +276,7 @@ public class MetaClient {
   public Research research(String model, String instructions, Object context, Supplier<Boolean> cancelled,
                            String searchContextSize, String reasoningEffort) {
     Map<String, Object> extra = new LinkedHashMap<>();
-    extra.put("reasoning", Map.of("effort", reasoningEffort != null ? reasoningEffort : config.DISCOVERY_REASONING_EFFORT));
+    extra.put("reasoning", Map.of("effort", reasoningEffort != null ? reasoningEffort : config.discoveryReasoningEffort()));
     extra.put("tools", List.of(Map.of("type", "web_search",
         "search_context_size", searchContextSize != null ? searchContextSize : "medium")));
     extra.put("include", List.of("web_search_call.results"));

@@ -37,6 +37,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
 import tools.jackson.databind.JsonNode;
 
 @RestController
@@ -115,27 +116,27 @@ public class ApiController {
   @GetMapping("/api/bootstrap")
   public Map<String, Object> bootstrap(HttpServletRequest req) {
     ShoppingSession latest = access(req) ? service.store.latest(owner(req)) : null;
-    ShoppingSession session = latest != null && config.FAIRBUY_MODE.equals(latest.mode) ? current(latest) : null;
+    ShoppingSession session = latest != null && config.mode().equals(latest.mode) ? current(latest) : null;
     var body = new java.util.LinkedHashMap<String, Object>();
-    body.put("mode", config.FAIRBUY_MODE);
+    body.put("mode", config.mode());
     body.put("accessRequired", !access(req));
-    body.put("aiConfigured", "demo".equals(config.FAIRBUY_MODE) || (config.MODEL_API_KEY != null && !config.MODEL_API_KEY.isEmpty()));
+    body.put("aiConfigured", "demo".equals(config.mode()) || (config.modelApiKey() != null && !config.modelApiKey().isEmpty()));
     body.put("instantClassifierConfigured", access(req) && classifier.configured());
-    body.put("searchProvider", config.SEARCH_PROVIDER);
+    body.put("searchProvider", config.searchProvider());
     body.put("persistent", config.hasDatabase());
     body.put("session", session);
     return body;
   }
 
   @PostMapping("/api/access")
-  public ResponseEntity<Map<String, Object>> access(@RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+  public ResponseEntity<Map<String, Object>> access(@Valid @RequestBody Requests.Access body, HttpServletRequest req) {
     limiter.check("access:" + ip(req, config), 10, 900_000L, "Too many access attempts. Try again later.");
-    String token = Validators.tokenInput(body);
-    if (config.APP_ACCESS_TOKEN != null && !config.APP_ACCESS_TOKEN.isEmpty()
-        && !SecurityFilter.constantTimeEquals(token, config.APP_ACCESS_TOKEN)) {
+    String token = body.token();
+    if (config.appAccessToken() != null && !config.appAccessToken().isEmpty()
+        && !SecurityFilter.constantTimeEquals(token, config.appAccessToken())) {
       throw new AppError(401, "Incorrect app password.");
     }
-    String cookieValue = SecurityFilter.sha256(config.APP_ACCESS_TOKEN + ":" + req.getAttribute("ownerToken"));
+    String cookieValue = SecurityFilter.sha256(config.appAccessToken() + ":" + req.getAttribute("ownerToken"));
     return ResponseEntity.ok()
         .header("Set-Cookie", SecurityFilter.cookieHeader("fairbuy_access", cookieValue,
             7 * 86400, "/", "Lax", config.isProduction()))
@@ -143,21 +144,20 @@ public class ApiController {
   }
 
   @PostMapping("/api/location/reverse")
-  public ShoppingLocation reverseLocation(@RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+  public ShoppingLocation reverseLocation(@Valid @RequestBody Requests.Coordinates body, HttpServletRequest req) {
     limiter.check("location:" + ip(req, config), 20, 3_600_000L,
         "Location lookup limit reached. Please set your location manually.");
-    double[] coords = Validators.coordinates(body);
-    return locations.reverse(coords[0], coords[1]);
+    return locations.reverse(body.latitude(), body.longitude());
   }
 
   @PostMapping("/api/instant-classifier")
   public com.fairbuy.core.InstantClassification instantClassifier(
-      @RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+      @Valid @RequestBody Requests.Preview body, HttpServletRequest req) {
     limiter.check("classifier-owner:" + owner(req), 20, 60_000L,
         "Preview limit reached. You can still send your message.", "CLASSIFIER_LIMIT");
     limiter.check("classifier-ip:" + ip(req, config), 200, 86_400_000L,
         "Daily preview limit reached for this network. You can still send your message.", "CLASSIFIER_LIMIT");
-    String text = Validators.instantInput(body);
+    String text = body.text();
     ShoppingSession latest = service.store.latest(owner(req));
     if (latest != null) {
       return service.usage.capture(latest.id, "preview", null,
@@ -170,9 +170,9 @@ public class ApiController {
 
   @PostMapping("/api/sessions")
   public ResponseEntity<ShoppingSession> createSession(
-      @RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+      @Valid @RequestBody(required = false) Requests.Create body, HttpServletRequest req) {
     aiLimits(req);
-    ShoppingLocation location = Validators.optionalLocation(body);
+    ShoppingLocation location = body == null || body.location() == null ? null : body.location().value();
     ShoppingSession session = service.create(owner(req), location);
     return ResponseEntity.status(HttpStatus.CREATED).body(current(session));
   }
@@ -189,24 +189,23 @@ public class ApiController {
   }
 
   @PatchMapping("/api/sessions/{id}/location")
-  public ShoppingSession locate(@PathVariable String id, @RequestBody(required = false) JsonNode body,
+  public ShoppingSession locate(@PathVariable String id, @Valid @RequestBody Requests.UpdateLocation body,
                                 HttpServletRequest req) {
-    var parsed = Validators.locationInput(body, true);
-    return current(service.locate(requireSessionId(id), owner(req), parsed.location(), parsed.onlyIfMissing()));
+    return current(service.locate(requireSessionId(id), owner(req), body.location.value(), body.onlyIfMissing()));
   }
 
   @PostMapping("/api/sessions/{id}/ask")
-  public ShoppingSession ask(@PathVariable String id, @RequestBody(required = false) JsonNode body,
+  public ShoppingSession ask(@PathVariable String id, @Valid @RequestBody Requests.Message body,
                              HttpServletRequest req) {
-    String message = Validators.messageInput(body);
+    String message = body.message();
     dailyAiLimits(req);
     return current(service.message(requireSessionId(id), owner(req), "ask", message));
   }
 
   @PostMapping("/api/sessions/{id}/configure/chat")
-  public ShoppingSession configureChat(@PathVariable String id, @RequestBody(required = false) JsonNode body,
+  public ShoppingSession configureChat(@PathVariable String id, @Valid @RequestBody Requests.Message body,
                                        HttpServletRequest req) {
-    String message = Validators.messageInput(body);
+    String message = body.message();
     dailyAiLimits(req);
     return current(service.message(requireSessionId(id), owner(req), "configure", message));
   }
@@ -227,11 +226,10 @@ public class ApiController {
 
   @PostMapping("/api/sessions/{id}/learn")
   public ResponseEntity<ShoppingSession> learn(@PathVariable String id,
-      @RequestBody(required = false) JsonNode body, HttpServletRequest req) {
-    var parsed = Validators.learnInput(body);
+      @Valid @RequestBody Validators.LearnInput body, HttpServletRequest req) {
     dailyAiLimits(req);
     return ResponseEntity.status(HttpStatus.ACCEPTED)
-        .body(current(service.learn(requireSessionId(id), owner(req), parsed)));
+        .body(current(service.learn(requireSessionId(id), owner(req), body)));
   }
 
   @DeleteMapping("/api/sessions/{id}/learn/{feedbackId}")
@@ -244,32 +242,32 @@ public class ApiController {
   }
 
   @PostMapping("/api/sessions/{id}/select")
-  public ShoppingSession select(@PathVariable String id, @RequestBody(required = false) JsonNode body,
+  public ShoppingSession select(@PathVariable String id, @Valid @RequestBody Requests.Selection body,
                                 HttpServletRequest req) {
-    String productId = Validators.productIdInputLoose(body);
+    String productId = body.productId();
     return current(service.select(requireSessionId(id), owner(req), productId));
   }
 
   @PostMapping("/api/sessions/{id}/sellers")
   public ResponseEntity<ShoppingSession> sellers(@PathVariable String id,
-      @RequestBody(required = false) JsonNode body, HttpServletRequest req) {
-    String productId = Validators.productIdInput(body);
+      @Valid @RequestBody Requests.Sellers body, HttpServletRequest req) {
+    String productId = body.productId();
     dailyAiLimits(req);
     return ResponseEntity.status(HttpStatus.ACCEPTED)
         .body(current(service.findSellers(requireSessionId(id), owner(req), productId)));
   }
 
   @PostMapping("/api/sessions/{id}/missing")
-  public ShoppingSession missing(@PathVariable String id, @RequestBody(required = false) JsonNode body,
+  public ShoppingSession missing(@PathVariable String id, @Valid @RequestBody Requests.Missing body,
                                  HttpServletRequest req) {
-    String query = Validators.queryInput(body);
+    String query = body.query();
     return current(service.explainMissing(requireSessionId(id), owner(req), query));
   }
 
   @PatchMapping("/api/sessions/{id}/stage")
-  public ShoppingSession stage(@PathVariable String id, @RequestBody(required = false) JsonNode body,
+  public ShoppingSession stage(@PathVariable String id, @Valid @RequestBody Requests.Stage body,
                                HttpServletRequest req) {
-    String stage = Validators.stageInput(body);
+    String stage = body.stage();
     return current(service.navigate(requireSessionId(id), owner(req), stage));
   }
 
@@ -366,18 +364,17 @@ public class ApiController {
   }
 
   @PostMapping("/api/client-events")
-  public ResponseEntity<Void> clientEvents(@RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+  public ResponseEntity<Void> clientEvents(@Valid @RequestBody Requests.ClientEvent event, HttpServletRequest req) {
     limiter.check("client-events:" + ip(req, config), 30, 60_000L, "Too many requests. Please try again later.");
-    Validators.ClientEvent event = Validators.clientEvent(body);
     String traceId = event.traceId() != null ? event.traceId() : UUID.randomUUID().toString();
     DiagnosticEvent e = new DiagnosticEvent();
     e.traceId = traceId;
     e.source = "browser";
-    if ("image_unavailable".equals(event.kind())) {
+    if (event instanceof Requests.ImageUnavailable image) {
       ShoppingSession session = service.store.get(event.sessionId(), owner(req));
       com.fairbuy.core.DiscoveryRound round = null;
       for (int i = session.rounds.size() - 1; i >= 0; i--) {
-        if (session.rounds.get(i).products.stream().anyMatch(p -> p.id.equals(event.productId()))) {
+        if (session.rounds.get(i).products.stream().anyMatch(p -> p.id.equals(image.productId()))) {
           round = session.rounds.get(i);
           break;
         }
@@ -385,7 +382,7 @@ public class ApiController {
       if (round == null) throw new AppError(404, "Product not found.");
       e.sessionId = session.id;
       e.roundId = round.id;
-      e.productId = event.productId();
+      e.productId = image.productId();
       e.event = "client.image_unavailable";
       e.level = "error";
       e.details = Map.of();
@@ -404,8 +401,8 @@ public class ApiController {
     fields.put("kind", event.kind());
     fields.put("traceId", traceId);
     if (event.sessionId() != null) fields.put("sessionId", event.sessionId());
-    if (event.productId() != null) fields.put("productId", event.productId());
-    fields.putAll(event.details());
+    if (e.productId != null) fields.put("productId", e.productId);
+    fields.putAll(e.details);
     Logger.warn("client.error", fields);
     return ResponseEntity.noContent().header("X-Trace-Id", traceId).build();
   }

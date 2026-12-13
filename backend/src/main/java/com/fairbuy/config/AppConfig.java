@@ -12,7 +12,6 @@ import com.fairbuy.ai.InstantClassifier;
 import com.fairbuy.ai.IllustrationClassifier;
 import com.fairbuy.ai.LiveAIProvider;
 import com.fairbuy.ai.MetaClient;
-import com.fairbuy.core.JsonUtils;
 import com.fairbuy.diagnostics.DiagnosticStore;
 import com.fairbuy.diagnostics.UsageStore;
 import com.fairbuy.images.ImageProxyService;
@@ -31,22 +30,25 @@ import com.fairbuy.web.AdminSessionStore;
 import com.fairbuy.web.RateLimiter;
 import com.fairbuy.web.ReadyState;
 import tools.jackson.databind.DeserializationFeature;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
-/** Spring wiring mirroring backend/src/main.ts startup order. */
+@org.springframework.boot.context.properties.EnableConfigurationProperties(Settings.class)
 @Configuration
 public class AppConfig {
 
   @Bean
-  public Settings settings(Environment env) {
-    return Settings.fromEnvironment(env);
-  }
-
-  @Bean
-  public ObjectMapper objectMapper() {
-    // Shared tolerant mapper (also used by JsonUtils by default).
-    return JsonUtils.MAPPER;
+  public JsonMapper objectMapper() {
+    // Request DTOs are strict; persisted snapshots use JsonUtils independently.
+    return JsonMapper.builder()
+        .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+        .disable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+        .disable(tools.jackson.databind.MapperFeature.ALLOW_COERCION_OF_SCALARS)
+        .withCoercionConfig(tools.jackson.databind.type.LogicalType.Textual, config -> {
+          for (var shape : java.util.List.of(tools.jackson.databind.cfg.CoercionInputShape.Integer,
+              tools.jackson.databind.cfg.CoercionInputShape.Float, tools.jackson.databind.cfg.CoercionInputShape.Boolean)) {
+            config.setCoercion(shape, tools.jackson.databind.cfg.CoercionAction.Fail);
+          }
+        }).build();
   }
 
   @Bean
@@ -60,7 +62,7 @@ public class AppConfig {
     if (settings.hasDatabase()) {
       return new PostgresStore(settings.jdbcUrl());
     }
-    if (!"demo".equals(settings.FAIRBUY_MODE)) {
+    if (!"demo".equals(settings.mode())) {
       throw new IllegalStateException("Live mode requires DATABASE_URL. Use FAIRBUY_MODE=demo for an explicitly synthetic, ephemeral preview.");
     }
     return new MemoryStore();
@@ -87,7 +89,7 @@ public class AppConfig {
   @Bean
   public ImageProxyService imageProxyService(Settings settings, PinnedHttpFetcher fetcher) {
     ImageProxyService service = new ImageProxyService(fetcher);
-    service.configure(settings.IMAGE_PROXY_FALLBACK);
+    service.configure(settings.imageProxyFallback());
     return service;
   }
 
@@ -104,7 +106,7 @@ public class AppConfig {
   @Bean
   public AIProvider aiProvider(Settings settings, SourceCatalogService catalog, ProductImages productImages,
                                DiagnosticStore diagnostics) {
-    if ("demo".equals(settings.FAIRBUY_MODE)) return new DemoAIProvider();
+    if ("demo".equals(settings.mode())) return new DemoAIProvider();
     return new LiveAIProvider(settings, new MetaClient(settings),
         productImages::findSellerImage, catalog, productImages::readPage, diagnostics);
   }
@@ -115,7 +117,7 @@ public class AppConfig {
     IllustrationClassifier illustrations = new IllustrationClassifier(settings,
         java.net.http.HttpClient.newHttpClient(),
         "https://api.cloudflare.com/client/v4/accounts/%s/ai/run/%s", usage);
-    return new ShoppingService(store, ai, settings.FAIRBUY_MODE, usage, settings, diagnostics, illustrations);
+    return new ShoppingService(store, ai, settings.mode(), usage, settings, diagnostics, illustrations);
   }
 
   @Bean
@@ -153,8 +155,8 @@ public class AppConfig {
         Logger.warn("source_catalog.startup.load_failed", Logger.fields("error", status.error()));
       }
       ready.setReady();
-      Logger.info("server.ready", Logger.fields("mode", settings.FAIRBUY_MODE, "port", settings.PORT));
-      if (settings.CATALOG_SYNC_ON_START) {
+      Logger.info("server.ready", Logger.fields("mode", settings.mode(), "port", env.getProperty("local.server.port", env.getProperty("server.port"))));
+      if (settings.catalogSyncOnStart()) {
         Executors.newSingleThreadExecutor(r -> {
           Thread t = new Thread(r, "fairbuy-catalog-sync");
           t.setDaemon(true);
@@ -196,9 +198,4 @@ public class AppConfig {
     }
   }
 
-  // JsonMapper is referenced to keep the tolerant configuration visible at the wiring site.
-  @SuppressWarnings("unused")
-  private static final JsonMapper JSON_MAPPER = JsonMapper.builder()
-      .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-      .build();
 }

@@ -1,0 +1,54 @@
+# syntax=docker/dockerfile:1
+# FairBuy production image (GraalVM native): Node builds the frontend, GraalVM
+# 25 compiles the Spring Boot 4.2.0 backend to a native executable, and a slim
+# glibc runtime runs it directly (no JVM). Render deploys this file
+# (runtime: docker, dockerfilePath: ./Dockerfile.native in render.yaml).
+# The JVM variant remains available as ./Dockerfile for rollback.
+# Local parity:
+#   podman build -f Dockerfile.native -t fairbuy:native . && \
+#     podman run --rm -p 4000:4000 -e PORT=4000 -e FAIRBUY_MODE=demo fairbuy:native
+
+FROM docker.io/library/node:24-alpine AS frontend
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/core/package.json packages/core/
+COPY frontend/package.json frontend/
+RUN npm ci --include=dev
+COPY tsconfig.json ./
+COPY packages/core packages/core
+COPY frontend frontend
+RUN npm run build -w @fairbuy/frontend
+
+# GraalVM Community 25 on Oracle Linux 10 (glibc 2.39): JDK 25 + native-image
+# + gcc. The Maven wrapper downloads Maven on first use; dependencies are
+# warmed in their own layer so source-only changes recompile faster.
+FROM ghcr.io/graalvm/native-image-community:25 AS backend
+WORKDIR /app/backend
+COPY backend/pom.xml backend/mvnw ./
+COPY backend/.mvn ./.mvn
+RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline || true
+COPY backend/src ./src
+# backend/pom.xml caps the native-image heap at 6 GB. Render's Starter pipeline gives
+# the build 8 GB RAM (the service plan only limits the running instance), and
+# Maven's own heap is capped separately via MAVEN_OPTS.
+ENV MAVEN_OPTS="-Xmx1g"
+RUN ./mvnw -B -Pnative native:compile -DskipTests \
+ && cp "$(find target -maxdepth 1 -type f -name 'fairbuy-backend' -perm -u+x | head -n1)" /app/fairbuy-backend \
+ && ls -lh /app/fairbuy-backend
+
+# The binary is built with -H:+StaticExecutableWithDynamicLibC (see pom.xml):
+# dynamically linked libraries are only glibc/libm/dl/pthread/rt and zlib.
+# Debian 13 ships glibc 2.41, newer than the builder's 2.39, plus the CA
+# bundle used for Supabase/Meta TLS.
+FROM docker.io/library/debian:13-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates zlib1g \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --system fairbuy && useradd --system --gid fairbuy --home-dir /app fairbuy
+COPY --from=backend /app/fairbuy-backend /app/fairbuy-backend
+COPY --from=frontend /app/frontend/dist /app/frontend/dist
+COPY backoffice /app/backoffice
+COPY certs /app/certs
+USER fairbuy
+EXPOSE 4000
+ENTRYPOINT ["/app/fairbuy-backend"]

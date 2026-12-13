@@ -35,11 +35,21 @@ class BlueprintTest {
   void deploysJavaViaDockerfile() throws Exception {
     String yaml = renderYaml();
     assertTrue(yaml.contains("runtime: docker"), yaml);
-    assertTrue(yaml.contains("dockerfilePath: ./Dockerfile"));
-    String dockerfile = Files.readString(Files.isRegularFile(Path.of("Dockerfile")) ? Path.of("Dockerfile") : Path.of("../Dockerfile"));
-    assertTrue(dockerfile.contains("eclipse-temurin:25-jdk-alpine"));
-    assertTrue(dockerfile.contains("eclipse-temurin:25-jre-alpine"));
-    assertTrue(dockerfile.contains("fairbuy-backend-1.0.0.jar"));
+    // Allow the documented JVM rollback while rejecting other build paths.
+    List<String> paths = yaml.lines().map(String::strip)
+        .filter(line -> line.startsWith("dockerfilePath:"))
+        .map(line -> line.substring("dockerfilePath:".length()).strip())
+        .toList();
+    assertEquals(1, paths.size(), paths.toString());
+    assertTrue(List.of("./Dockerfile.native", "./Dockerfile").contains(paths.getFirst()), paths.toString());
+    String dockerfile = Files.readString(Files.isRegularFile(Path.of("Dockerfile.native")) ? Path.of("Dockerfile.native") : Path.of("../Dockerfile.native"));
+    assertTrue(dockerfile.contains("ghcr.io/graalvm/native-image-community:25"));
+    assertTrue(dockerfile.contains("-Pnative native:compile"));
+    assertTrue(dockerfile.contains("fairbuy-backend"));
+    assertTrue(dockerfile.contains("debian:13-slim"));
+    String jvmDockerfile = Files.readString(Files.isRegularFile(Path.of("Dockerfile")) ? Path.of("Dockerfile") : Path.of("../Dockerfile"));
+    assertTrue(jvmDockerfile.contains("eclipse-temurin:25-jdk-alpine"));
+    assertTrue(jvmDockerfile.contains("fairbuy-backend-1.0.0.jar"));
   }
 
   @Test

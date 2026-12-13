@@ -27,7 +27,7 @@ class PostgresStoreTest {
   static void setup() {
     String url = System.getenv("TEST_DATABASE_URL");
     Assumptions.assumeTrue(url != null && !url.isBlank(), "TEST_DATABASE_URL not set");
-    jdbcUrl = Settings.fromMap(Map.of("DATABASE_URL", url)).jdbcUrl();
+    jdbcUrl = TestSettings.fromMap(Map.of("DATABASE_URL", url)).jdbcUrl();
     store = new PostgresStore(jdbcUrl);
     store.migrate();
     store.migrate(); // idempotent
@@ -74,7 +74,7 @@ class PostgresStoreTest {
 
   @Test
   void crudRevisionsAndOwnership() {
-    var settings = Settings.fromMap(Map.of("FAIRBUY_MODE", "demo"));
+    var settings = TestSettings.fromMap(Map.of("FAIRBUY_MODE", "demo"));
     var session = newSession();
     String owner = "owner-" + UUID.randomUUID();
     store.create(owner, session, SessionStartup.build(settings, "demo"));
@@ -115,7 +115,7 @@ class PostgresStoreTest {
 
   @Test
   void jobsClaimLeaseAndFinish() {
-    var settings = Settings.fromMap(Map.of("FAIRBUY_MODE", "demo"));
+    var settings = TestSettings.fromMap(Map.of("FAIRBUY_MODE", "demo"));
     var session = newSession();
     String owner = "owner-" + UUID.randomUUID();
     store.create(owner, session, SessionStartup.build(settings, "demo"));

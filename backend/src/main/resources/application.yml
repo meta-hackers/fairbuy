@@ -1,4 +1,10 @@
 spring:
+  config:
+    import:
+      - optional:file:../.env.backoffice[.properties]
+      - optional:file:./.env.backoffice[.properties]
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
   application:
     name: fairbuy-backend
   liquibase:
@@ -15,3 +21,34 @@ server:
   # 32 KiB JSON body limit is enforced in SecurityFilter (same as Express); Tomcat post cap is a backstop.
   tomcat:
     max-post-size: 32768
+
+fairbuy:
+  environment: '${NODE_ENV:development}'
+  mode: '${FAIRBUY_MODE:live}'
+  database-url: '${DATABASE_URL:}'
+  model-api-key: '${MODEL_API_KEY:}'
+  ask-model: '${ASK_MODEL:muse-spark-1.3-contributor}'
+  configure-model: '${CONFIGURE_MODEL:muse-spark-1.3-contributor}'
+  discovery-model: '${DISCOVERY_MODEL:muse-spark-1.3-contributor}'
+  seller-search-model: '${SELLER_SEARCH_MODEL:muse-spark-1.3-contributor}'
+  ask-reasoning-effort: '${ASK_REASONING_EFFORT:low}'
+  configure-reasoning-effort: '${CONFIGURE_REASONING_EFFORT:low}'
+  discovery-reasoning-effort: '${DISCOVERY_REASONING_EFFORT:xhigh}'
+  seller-search-reasoning-effort: '${SELLER_SEARCH_REASONING_EFFORT:xhigh}'
+  search-provider: '${SEARCH_PROVIDER:meta}'
+  brave-api-key: '${BRAVE_API_KEY:}'
+  image-proxy-fallback: '${IMAGE_PROXY_FALLBACK:wsrv}'
+  brave-min-interval-ms: '${BRAVE_MIN_INTERVAL_MS:1100}'
+  catalog-url: '${CATALOG_URL:https://meta-hackers.github.io/fairbuy-sources-catalog/sources.json}'
+  catalog-sync-on-start: '${CATALOG_SYNC_ON_START:false}'
+  instant-classifier-provider: '${INSTANT_CLASSIFIER_PROVIDER:disabled}'
+  illustration-classifier-provider: '${ILLUSTRATION_CLASSIFIER_PROVIDER:disabled}'
+  illustration-classifier-model: '${ILLUSTRATION_CLASSIFIER_MODEL:@cf/ibm-granite/granite-4.0-h-micro}'
+  instant-classifier-model: '${INSTANT_CLASSIFIER_MODEL:@cf/meta/llama-3.1-8b-instruct-fp8-fast}'
+  cloudflare-account-id: '${CLOUDFLARE_ACCOUNT_ID:}'
+  cloudflare-api-token: '${CLOUDFLARE_API_TOKEN:}'
+  app-access-token: '${APP_ACCESS_TOKEN:}'
+  app-origin: '${APP_ORIGIN:}'
+  render-external-url: '${RENDER_EXTERNAL_URL:}'
+  backoffice-admins: '${BACKOFFICE_ADMINS:[]}'
+  ai-price-table: '${AI_PRICE_TABLE:{"*":{"input":1,"output":3}}}'

@@ -13,12 +13,12 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @SpringBootTest(properties = {
-    "fairbuy.env.FAIRBUY_MODE=demo",
-    "fairbuy.env.DATABASE_URL=",
-    "fairbuy.env.APP_ACCESS_TOKEN=",
-    "fairbuy.env.NODE_ENV=test",
-    "fairbuy.env.CATALOG_SYNC_ON_START=false",
-    "fairbuy.env.BACKOFFICE_ADMINS=[{\"username\":\"TestAdmin\",\"password\":\"e2e-only-password\"}]"
+    "fairbuy.mode=demo",
+    "fairbuy.database-url=",
+    "fairbuy.app-access-token=",
+    "fairbuy.environment=test",
+    "fairbuy.catalog-sync-on-start=false",
+    "fairbuy.backoffice-admins=[{\"username\":\"TestAdmin\",\"password\":\"e2e-only-password\"}]"
 })
 @AutoConfigureMockMvc
 class AdminApiTest {

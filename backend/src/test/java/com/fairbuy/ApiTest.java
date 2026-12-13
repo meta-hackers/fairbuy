@@ -17,12 +17,13 @@ import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
 
 @SpringBootTest(properties = {
-    "fairbuy.env.FAIRBUY_MODE=demo",
-    "fairbuy.env.DATABASE_URL=",
-    "fairbuy.env.APP_ACCESS_TOKEN=",
-    "fairbuy.env.NODE_ENV=test",
-    "fairbuy.env.CATALOG_SYNC_ON_START=false",
-    "fairbuy.env.SEARCH_PROVIDER=meta"
+    "fairbuy.frontend-dist=src/test/resources/site",
+    "fairbuy.mode=demo",
+    "fairbuy.database-url=",
+    "fairbuy.app-access-token=",
+    "fairbuy.environment=test",
+    "fairbuy.catalog-sync-on-start=false",
+    "fairbuy.search-provider=meta"
 })
 @AutoConfigureMockMvc
 class ApiTest {
@@ -57,6 +58,47 @@ class ApiTest {
 
   private static String cookieValue(String cookieHeader) {
     return cookieHeader.substring("fairbuy_owner=".length());
+  }
+
+  @Test
+  void staticResourcesKeepApiAndBackofficeSeparate() throws Exception {
+    mvc.perform(get("/")).andExpect(forwardedUrl("/index.html"));
+    mvc.perform(get("/shopping/deep-link")).andExpect(status().isOk())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
+        .andExpect(header().string("Cache-Control", "no-cache"));
+    mvc.perform(get("/assets/app.js")).andExpect(status().isOk())
+        .andExpect(header().string("Cache-Control", "max-age=3600, public"));
+    mvc.perform(get("/backoffice/index.html")).andExpect(status().isOk())
+        .andExpect(header().string("Cache-Control", "no-store"));
+    mvc.perform(get("/backoffice/no-such-file")).andExpect(status().isNotFound());
+    mvc.perform(get("/api/no-such-endpoint")).andExpect(status().isNotFound());
+    mvc.perform(get("/.hidden")).andExpect(status().isNotFound());
+  }
+
+  @Test
+  void rejectsInvalidRequestsBeforeSessionLookup() throws Exception {
+    String session = "/api/sessions/" + UUID.randomUUID();
+    mvc.perform(patch(session + "/location").header("X-Fairbuy-Request", "1")
+        .contentType(MediaType.APPLICATION_JSON).content("{\"country\":\"IT\",\"city\":null,\"currency\":\"EUR\"}"))
+        .andExpect(status().isNotFound());
+    mvc.perform(patch(session + "/location").header("X-Fairbuy-Request", "1")
+        .contentType(MediaType.APPLICATION_JSON).content("{\"country\":\"it\",\"city\":null,\"currency\":\"EUR\",\"onlyIfMissing\":true}"))
+        .andExpect(status().isBadRequest());
+    for (String value : new String[]{"{\"message\":\"  \"}", "{\"message\":123}",
+        "{\"message\":\"hi\",\"extra\":1}", "{}"}) {
+      mvc.perform(post(session + "/ask").header("X-Fairbuy-Request", "1")
+          .contentType(MediaType.APPLICATION_JSON).content(value))
+          .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_INPUT"));
+    }
+    mvc.perform(post(session + "/learn").header("X-Fairbuy-Request", "1")
+        .contentType(MediaType.APPLICATION_JSON).content("{\"productId\":null,\"reason\":\"\"}"))
+        .andExpect(status().isBadRequest());
+    mvc.perform(patch(session + "/stage").header("X-Fairbuy-Request", "1")
+        .contentType(MediaType.APPLICATION_JSON).content("{\"stage\":\"checkout\"}"))
+        .andExpect(status().isBadRequest());
+    mvc.perform(post("/api/location/reverse").header("X-Fairbuy-Request", "1")
+        .contentType(MediaType.APPLICATION_JSON).content("{\"latitude\":999,\"longitude\":0}"))
+        .andExpect(status().isBadRequest());
   }
 
   @Test
@@ -190,6 +232,10 @@ class ApiTest {
     MvcResult bootstrap = mvc.perform(get("/api/bootstrap")).andReturn();
     String cookie = ownerCookie(bootstrap);
     var ownerCookieObj = new jakarta.servlet.http.Cookie("fairbuy_owner", cookieValue(cookie));
+    mvc.perform(post("/api/client-events").header("X-Fairbuy-Request", "1").cookie(ownerCookieObj)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"kind\":\"runtime_error\",\"errorType\":\"TypeError\",\"asset\":\"https://evil.example/x.js\"}"))
+        .andExpect(status().isBadRequest());
     mvc.perform(post("/api/client-events").header("X-Fairbuy-Request", "1").cookie(ownerCookieObj)
             .contentType(MediaType.APPLICATION_JSON)
             .content("{\"kind\":\"runtime_error\",\"errorType\":\"TypeError\",\"asset\":\"/assets/index-abcd.js\",\"line\":4,\"column\":20}"))

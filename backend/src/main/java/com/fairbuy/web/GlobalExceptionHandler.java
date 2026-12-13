@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import com.fairbuy.config.AppError;
 import com.fairbuy.config.Logger;
 import com.fairbuy.core.Validators;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -39,13 +40,14 @@ public class GlobalExceptionHandler {
     return respond(HttpStatus.valueOf(e.status), errorBody(e.getMessage(), e.code, req));
   }
 
-  @ExceptionHandler(Validators.InvalidInput.class)
-  public ResponseEntity<Map<String, Object>> invalidInput(Validators.InvalidInput e, HttpServletRequest req) {
-    return respond(HttpStatus.BAD_REQUEST, errorBody(e.getMessage(), "INVALID_INPUT", req));
+  @ExceptionHandler({Validators.InvalidInput.class, MethodArgumentNotValidException.class})
+  public ResponseEntity<Map<String, Object>> invalidInput(Exception e, HttpServletRequest req) {
+    return respond(HttpStatus.BAD_REQUEST, errorBody(Validators.InvalidInput.MESSAGE, "INVALID_INPUT", req));
   }
 
   @ExceptionHandler(HttpMessageNotReadableException.class)
   public ResponseEntity<Map<String, Object>> unreadable(HttpMessageNotReadableException e, HttpServletRequest req) {
+    if (e.getCause() instanceof tools.jackson.databind.DatabindException) return invalidInput(e, req);
     return respond(HttpStatus.BAD_REQUEST, errorBody("Invalid JSON or request too large.", "INVALID_BODY", req));
   }
 
@@ -60,8 +62,16 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<Map<String, Object>> unexpected(Exception e, HttpServletRequest req) {
+    // Unexpected (500) failures only: log the exception type, message and root
+    // cause so native-image/JVM runtime faults stay diagnosable from logs.
+    // Messages are truncated to one line; request bodies are never logged.
+    Throwable root = e;
+    while (root.getCause() != null && root.getCause() != root) root = root.getCause();
+    String message = e.getMessage() == null ? "" : e.getMessage().replaceAll("\\s+", " ").strip();
+    if (message.length() > 500) message = message.substring(0, 500);
     Logger.error("http.request.unexpected", Logger.fields("path", req.getRequestURI(),
-        "name", e.getClass().getSimpleName()));
+        "name", e.getClass().getSimpleName(), "message", message,
+        "cause", root.getClass().getSimpleName()));
     return respond(HttpStatus.INTERNAL_SERVER_ERROR,
         errorBody("The request could not be completed. Please try again.", "INTERNAL_ERROR", req));
   }

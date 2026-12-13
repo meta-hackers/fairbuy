@@ -33,6 +33,8 @@ public abstract sealed class AttrValue permits AttrValue.NumberVal, AttrValue.En
   public static final class BoolVal extends AttrValue {
     public boolean value;
     public BoolVal() {}
+    // Setter accessor for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+    public void setValue(boolean value) { this.value = value; }
     public BoolVal(boolean value) { this.value = value; }
   }
 

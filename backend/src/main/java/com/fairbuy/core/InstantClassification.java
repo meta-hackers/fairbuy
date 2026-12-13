@@ -23,6 +23,9 @@ public class InstantClassification {
     public String currency;
     public boolean hard;
     public String evidence;
+
+    // Setter accessor for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+    public void setHard(boolean hard) { this.hard = hard; }
   }
 
   @JsonIgnoreProperties(ignoreUnknown = true)
@@ -36,5 +39,8 @@ public class InstantClassification {
     public String label;
     public boolean hard;
     public String evidence;
+
+    // Setter accessor for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+    public void setHard(boolean hard) { this.hard = hard; }
   }
 }

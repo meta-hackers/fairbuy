@@ -13,6 +13,10 @@ public class Requirement {
   public String unit;
 
   public Requirement() {}
+
+  // Setter accessor for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+  public void setHard(boolean hard) { this.hard = hard; }
+
   public Requirement(String label, boolean hard, String attribute, String op, Object value, String unit) {
     this.label = label; this.hard = hard; this.attribute = attribute; this.op = op; this.value = value; this.unit = unit;
   }

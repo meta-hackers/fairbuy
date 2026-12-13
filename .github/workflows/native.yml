@@ -1,0 +1,112 @@
+name: FairBuy native image
+
+# Builds the exact GraalVM native image Render deploys (Dockerfile.native) and
+# smoke-tests it: demo mode end-to-end (exercises Jackson databind round-trips
+# of the session graph in the native binary) and a PostgreSQL run (exercises
+# the Liquibase migration path). This catches native-only regressions such as
+# the GraalVM primitive-boolean field-access bug (oracle/graal#12596) that the
+# JVM suite cannot see.
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "Dockerfile.native"
+      - "render.yaml"
+      - ".github/workflows/native.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "Dockerfile.native"
+      - "render.yaml"
+      - ".github/workflows/native.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: fairbuy_test
+          POSTGRES_USER: fairbuy
+          POSTGRES_PASSWORD: fairbuy
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fairbuy -d fairbuy_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build native image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.native
+          tags: fairbuy:native
+          load: true
+          cache-from: type=gha,scope=fairbuy-native
+          cache-to: type=gha,mode=max,scope=fairbuy-native
+      - name: Smoke-test demo mode (in-memory store)
+        run: |
+          set -euo pipefail
+          docker run -d --name fairbuy-native --network host \
+            -e PORT=4000 -e FAIRBUY_MODE=demo -e NODE_ENV=development \
+            fairbuy:native
+          trap 'docker logs fairbuy-native || true' ERR
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4000/healthz && break || sleep 1
+          done
+          curl -fsS -c cookies.txt http://127.0.0.1:4000/api/bootstrap > bootstrap.json
+          SID=$(curl -fsS -b cookies.txt -c cookies.txt \
+            -H "X-Fairbuy-Request: 1" -H "Content-Type: application/json" \
+            -d '{}' http://127.0.0.1:4000/api/sessions \
+            | python3 -c "import sys,json;print(json.load(sys.stdin)['id'])")
+          curl -fsS -b cookies.txt -H "X-Fairbuy-Request: 1" \
+            -H "Content-Type: application/json" \
+            -d '{"message":"A laptop for coding in Italy, budget €700"}' \
+            http://127.0.0.1:4000/api/sessions/$SID/ask > ask.json
+          python3 - <<PY
+          import json
+          d = json.load(open("ask.json"))
+          assert d["ready"] is True, d
+          assert d["config"]["country"] == "IT", d
+          PY
+          curl -fsS -b cookies.txt -H "X-Fairbuy-Request: 1" \
+            -H "Content-Type: application/json" -d '{}' \
+            http://127.0.0.1:4000/api/sessions/$SID/discovery > /dev/null
+          for i in $(seq 1 60); do
+            curl -fsS -b cookies.txt http://127.0.0.1:4000/api/sessions/$SID > session.json
+            STATUS=$(python3 -c "import json;d=json.load(open('session.json'));print(d['rounds'][-1]['status'] if d['rounds'] else 'none')")
+            [ "$STATUS" = "complete" ] && break
+            [ "$STATUS" = "failed" ] && { cat session.json; exit 1; }
+            sleep 1
+          done
+          python3 - <<'PY'
+          import json
+          d = json.load(open("session.json"))
+          products = d["rounds"][-1]["products"]
+          assert len(products) == 6, [p["name"] for p in products]
+          offers = [o for p in products for o in p["offers"]]
+          assert offers and all(o["price"] is not None for o in offers)
+          PY
+          docker rm -f fairbuy-native
+      - name: Smoke-test PostgreSQL mode (Liquibase migration)
+        run: |
+          set -euo pipefail
+          docker run -d --name fairbuy-native-pg --network host \
+            -e PORT=4000 -e FAIRBUY_MODE=demo -e NODE_ENV=production \
+            -e DATABASE_URL=postgresql://fairbuy:fairbuy@127.0.0.1:5432/fairbuy_test \
+            fairbuy:native
+          trap 'docker logs fairbuy-native-pg || true' ERR
+          # /health flips to 200 only after migrations complete and the store is ready.
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:4000/health && break || sleep 1
+          done
+          curl -fsS http://127.0.0.1:4000/api/bootstrap \
+            | python3 -c "import sys,json;d=json.load(sys.stdin);assert d['persistent'] is True,d"
+          docker logs fairbuy-native-pg | grep -q database.migrated
+          docker rm -f fairbuy-native-pg

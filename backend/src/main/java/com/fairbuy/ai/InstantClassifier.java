@@ -86,9 +86,9 @@ public class InstantClassifier {
   }
 
   public boolean configured() {
-    return "live".equals(config.FAIRBUY_MODE) && "cloudflare".equals(config.INSTANT_CLASSIFIER_PROVIDER)
-        && config.CLOUDFLARE_ACCOUNT_ID != null && !config.CLOUDFLARE_ACCOUNT_ID.isBlank()
-        && config.CLOUDFLARE_API_TOKEN != null && !config.CLOUDFLARE_API_TOKEN.isBlank();
+    return "live".equals(config.mode()) && "cloudflare".equals(config.instantClassifierProvider())
+        && config.cloudflareAccountId() != null && !config.cloudflareAccountId().isBlank()
+        && config.cloudflareApiToken() != null && !config.cloudflareApiToken().isBlank();
   }
 
   public InstantClassification classify(String owner, String draft, Supplier<Boolean> cancelled) {
@@ -125,7 +125,7 @@ public class InstantClassifier {
     long started = System.currentTimeMillis();
     boolean reported = false;
     try {
-      String url = String.format(baseUrl, config.CLOUDFLARE_ACCOUNT_ID, config.INSTANT_CLASSIFIER_MODEL);
+      String url = String.format(baseUrl, config.cloudflareAccountId(), config.instantClassifierModel());
       ObjectNode body = JsonUtils.MAPPER.createObjectNode();
       var messages = body.putArray("messages");
       var system = messages.addObject();
@@ -141,7 +141,7 @@ public class InstantClassifier {
       body.put("max_tokens", 600);
       HttpRequest request = HttpRequest.newBuilder(URI.create(url))
           .timeout(Duration.ofSeconds(8))
-          .header("Authorization", "Bearer " + config.CLOUDFLARE_API_TOKEN)
+          .header("Authorization", "Bearer " + config.cloudflareApiToken())
           .header("Content-Type", "application/json")
           .POST(HttpRequest.BodyPublishers.ofString(JsonUtils.write(body)))
           .build();
@@ -159,9 +159,9 @@ public class InstantClassifier {
         JsonNode data = JsonUtils.MAPPER.readTree(response.body());
         boolean success = data.path("success").asBoolean(false);
         JsonNode usage = data.path("result").path("usage");
-        UsageStore.recordUsage("cloudflare", config.INSTANT_CLASSIFIER_MODEL, "classification",
+        UsageStore.recordUsage("cloudflare", config.instantClassifierModel(), "classification",
             success ? "completed" : "failed", System.currentTimeMillis() - started,
-            usage.isMissingNode() || usage.isNull() ? null : usage, config.AI_PRICE_TABLE);
+            usage.isMissingNode() || usage.isNull() ? null : usage, config.aiPriceTable().entries());
         reported = true;
         if (!success) throw new IllegalStateException("provider failed");
         JsonNode value = data.path("result").path("response");
@@ -183,8 +183,8 @@ public class InstantClassifier {
       return JsonUtils.deepCopy(result);
     } finally {
       if (!reported) {
-        UsageStore.recordUsage("cloudflare", config.INSTANT_CLASSIFIER_MODEL, "classification", "failed",
-            System.currentTimeMillis() - started, null, config.AI_PRICE_TABLE);
+        UsageStore.recordUsage("cloudflare", config.instantClassifierModel(), "classification", "failed",
+            System.currentTimeMillis() - started, null, config.aiPriceTable().entries());
       }
       synchronized (this) { active.remove(owner); }
     }

@@ -69,9 +69,9 @@ public class IllustrationClassifier {
   }
 
   public boolean configured() {
-    return "live".equals(config.FAIRBUY_MODE) && "cloudflare".equals(config.ILLUSTRATION_CLASSIFIER_PROVIDER)
-        && config.CLOUDFLARE_ACCOUNT_ID != null && !config.CLOUDFLARE_ACCOUNT_ID.isBlank()
-        && config.CLOUDFLARE_API_TOKEN != null && !config.CLOUDFLARE_API_TOKEN.isBlank();
+    return "live".equals(config.mode()) && "cloudflare".equals(config.illustrationClassifierProvider())
+        && config.cloudflareAccountId() != null && !config.cloudflareAccountId().isBlank()
+        && config.cloudflareApiToken() != null && !config.cloudflareApiToken().isBlank();
   }
 
   public List<Product> enrich(String sessionId, List<Product> products, String category) {
@@ -87,7 +87,7 @@ public class IllustrationClassifier {
         String productCategory = !product.offers.isEmpty() && product.offers.get(0).category != null
             ? product.offers.get(0).category : category;
         if (!"generic".equals(Illustrations.illustrationSlug(productCategory, product.name))) continue;
-        if (product.illustration != null && config.ILLUSTRATION_CLASSIFIER_MODEL.equals(product.illustration.model)
+        if (product.illustration != null && config.illustrationClassifierModel().equals(product.illustration.model)
             && Illustrations.isIllustrationSlug(product.illustration.slug)) continue;
         Product.Illustration choice = usageStore != null && snapshot != null
             ? usageStore.runWith((UsageStore.Scope) snapshot, () -> choose(sessionId, productCategory, product.name))
@@ -113,7 +113,7 @@ public class IllustrationClassifier {
     String key;
     try {
       MessageDigest md = MessageDigest.getInstance("SHA-256");
-      key = HexFormat.of().formatHex(md.digest(JsonUtils.write(List.of(sessionId, config.ILLUSTRATION_CLASSIFIER_MODEL, input))
+      key = HexFormat.of().formatHex(md.digest(JsonUtils.write(List.of(sessionId, config.illustrationClassifierModel(), input))
           .getBytes(StandardCharsets.UTF_8)));
     } catch (Exception e) {
       throw new IllegalStateException(e);
@@ -159,12 +159,12 @@ public class IllustrationClassifier {
   }
 
   private Product.Illustration request(Map<String, String> input) {
-    String model = config.ILLUSTRATION_CLASSIFIER_MODEL;
+    String model = config.illustrationClassifierModel();
     long started = System.currentTimeMillis();
     JsonNode usage = null;
     Product.Illustration choice = null;
     try {
-      String url = String.format(baseUrl, config.CLOUDFLARE_ACCOUNT_ID, model);
+      String url = String.format(baseUrl, config.cloudflareAccountId(), model);
       ObjectNode body = JsonUtils.MAPPER.createObjectNode();
       var messages = body.putArray("messages");
       var system = messages.addObject();
@@ -178,7 +178,7 @@ public class IllustrationClassifier {
       body.putObject("response_format").put("type", "json_object");
       HttpRequest request = HttpRequest.newBuilder(URI.create(url))
           .timeout(Duration.ofMillis(TIMEOUT_MS))
-          .header("Authorization", "Bearer " + config.CLOUDFLARE_API_TOKEN)
+          .header("Authorization", "Bearer " + config.cloudflareApiToken())
           .header("Content-Type", "application/json")
           .POST(HttpRequest.BodyPublishers.ofString(JsonUtils.write(body)))
           .build();
@@ -201,7 +201,7 @@ public class IllustrationClassifier {
       return null;
     } finally {
       UsageStore.recordUsage("cloudflare", model, "illustration_classification",
-          choice != null ? "completed" : "failed", System.currentTimeMillis() - started, usage, config.AI_PRICE_TABLE);
+          choice != null ? "completed" : "failed", System.currentTimeMillis() - started, usage, config.aiPriceTable().entries());
     }
   }
 }

@@ -9,6 +9,10 @@ public class AskQuestion {
   public boolean multiSelect;
   public boolean allowFreeText = true;
 
+  // Setter accessors for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+  public void setMultiSelect(boolean multiSelect) { this.multiSelect = multiSelect; }
+  public void setAllowFreeText(boolean allowFreeText) { this.allowFreeText = allowFreeText; }
+
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static class Option {
     public String id;

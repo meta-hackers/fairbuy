@@ -70,14 +70,9 @@ public class SecurityFilter extends OncePerRequestFilter {
   }
 
   static String cookieHeader(String name, String value, long maxAgeSeconds, String path, String sameSite, boolean secure) {
-    StringBuilder sb = new StringBuilder();
-    sb.append(name).append("=").append(value)
-        .append("; Path=").append(path)
-        .append("; Max-Age=").append(maxAgeSeconds)
-        .append("; HttpOnly")
-        .append("; SameSite=").append(sameSite);
-    if (secure) sb.append("; Secure");
-    return sb.toString();
+    return org.springframework.http.ResponseCookie.from(name, value)
+        .path(path).maxAge(maxAgeSeconds).httpOnly(true).sameSite(sameSite).secure(secure)
+        .build().toString();
   }
 
   public static String ownerCookieHeader(String token, boolean secure) {
@@ -117,8 +112,8 @@ public class SecurityFilter extends OncePerRequestFilter {
   }
 
   private String expectedOrigin(HttpServletRequest req) {
-    if (config.APP_ORIGIN != null && !config.APP_ORIGIN.isBlank()) return config.APP_ORIGIN;
-    if (config.RENDER_EXTERNAL_URL != null && !config.RENDER_EXTERNAL_URL.isBlank()) return config.RENDER_EXTERNAL_URL;
+    if (config.appOrigin() != null && !config.appOrigin().isBlank()) return config.appOrigin();
+    if (config.renderExternalUrl() != null && !config.renderExternalUrl().isBlank()) return config.renderExternalUrl();
     String proto;
     if (config.isProduction() && req.getHeader("X-Forwarded-Proto") != null) {
       proto = req.getHeader("X-Forwarded-Proto").split(",")[0].trim();
@@ -167,8 +162,8 @@ public class SecurityFilter extends OncePerRequestFilter {
           res.addHeader("Set-Cookie", ownerCookieHeader(ownerToken, config.isProduction()));
         }
         String ownerHash = sha256(ownerToken);
-        boolean access = config.APP_ACCESS_TOKEN == null || config.APP_ACCESS_TOKEN.isEmpty()
-            || constantTimeEquals(cookies.getOrDefault("fairbuy_access", ""), sha256(config.APP_ACCESS_TOKEN + ":" + ownerToken));
+        boolean access = config.appAccessToken() == null || config.appAccessToken().isEmpty()
+            || constantTimeEquals(cookies.getOrDefault("fairbuy_access", ""), sha256(config.appAccessToken() + ":" + ownerToken));
         req.setAttribute("ownerHash", ownerHash);
         req.setAttribute("ownerToken", ownerToken);
         req.setAttribute("access", access);

@@ -16,6 +16,12 @@ public class ShoppingConfig {
   public String city;
   public List<Requirement> requirements = new ArrayList<>();
 
+  // Setter present so Jackson deserializes via the method accessor: on
+  // GraalVM native images its field-setter MethodHandle adaptation corrupts
+  // Boolean into Integer for primitive boolean fields (oracle/graal#12596).
+  // Harmless on the JVM; fields stay primitive so the wire format is unchanged.
+  public void setBudgetHard(boolean budgetHard) { this.budgetHard = budgetHard; }
+
   public static ShoppingConfig empty() {
     ShoppingConfig c = new ShoppingConfig();
     c.currency = "EUR";

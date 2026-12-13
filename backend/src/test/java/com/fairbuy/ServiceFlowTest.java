@@ -26,7 +26,7 @@ class ServiceFlowTest {
   @BeforeEach
   void setup() {
     store = new MemoryStore();
-    var config = Settings.fromMap(Map.of("FAIRBUY_MODE", "demo", "NODE_ENV", "test"));
+    var config = TestSettings.fromMap(Map.of("FAIRBUY_MODE", "demo", "NODE_ENV", "test"));
     service = new ShoppingService(store, new DemoAIProvider(), "demo", new UsageStore(null), config,
         new DiagnosticStore(null), new com.fairbuy.ai.IllustrationClassifier(config));
   }

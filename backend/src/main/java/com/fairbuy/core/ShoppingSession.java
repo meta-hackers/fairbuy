@@ -26,4 +26,8 @@ public class ShoppingSession {
   public String selectedProductId;
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public SellerSearch sellerSearch;
+
+  // See ShoppingConfig.setBudgetHard: setter accessor avoids the GraalVM
+  // native-image primitive-boolean field-setter bug (oracle/graal#12596).
+  public void setReady(boolean ready) { this.ready = ready; }
 }

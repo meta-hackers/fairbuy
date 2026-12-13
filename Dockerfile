@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
-# FairBuy production image: Node builds the frontend, Maven (Java 25) builds the
-# Spring Boot 4.2.0 backend, JRE 25 runs the single fat jar that serves both.
-# Render deploys this file (runtime: docker in render.yaml). Local parity:
+# FairBuy JVM production image: Node builds the frontend, Maven (Java 25)
+# builds the Spring Boot 4.2.0 backend, JRE 25 runs the single fat jar that
+# serves both. Render deploys the GraalVM native variant (Dockerfile.native,
+# see render.yaml); this file remains the JVM rollback image with identical
+# application code and database schema. Local parity:
 #   docker build -t fairbuy . && docker run --rm -p 4000:4000 ...
 
 FROM docker.io/library/node:24-alpine AS frontend

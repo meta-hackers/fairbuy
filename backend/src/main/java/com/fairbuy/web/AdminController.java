@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import tools.jackson.databind.JsonNode;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -55,7 +55,7 @@ public class AdminController {
   }
 
   private void requireConfigured() {
-    if (config.BACKOFFICE_ADMINS.isEmpty()) {
+    if (config.backofficeAdmins().entries().isEmpty()) {
       throw new AppError(503, "Backoffice access has not been configured.");
     }
   }
@@ -74,7 +74,7 @@ public class AdminController {
     if (token == null) throw new AppError(401, "Admin login required.");
     String key = AdminSessionStore.tokenHashOf(token);
     AdminSessionStore.Session session = adminSessions.find(key);
-    Settings.Admin admin = config.BACKOFFICE_ADMINS.stream()
+    Settings.Admin admin = config.backofficeAdmins().entries().stream()
         .filter(a -> session != null && a.username().equals(session.username()))
         .findFirst().orElse(null);
     if (session == null || session.expiresAt().toEpochMilli() <= System.currentTimeMillis()
@@ -86,15 +86,14 @@ public class AdminController {
   }
 
   @PostMapping("/login")
-  public ResponseEntity<Map<String, Object>> login(@RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+  public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody Requests.Login body, HttpServletRequest req) {
     requireConfigured();
     limiter.check("admin-login:" + SecurityFilter.clientIp(req, config), 10, 900_000L,
         "Too many login attempts. Try again in 15 minutes.");
-    var parsed = Validators.adminLogin(body);
-    Settings.Admin admin = config.BACKOFFICE_ADMINS.stream()
-        .filter(a -> a.username().equalsIgnoreCase(parsed.username()))
+    Settings.Admin admin = config.backofficeAdmins().entries().stream()
+        .filter(a -> a.username().equalsIgnoreCase(body.username()))
         .findFirst().orElse(null);
-    boolean valid = Scrypt.verify(parsed.password(), admin != null ? admin.passwordHash() : DUMMY_HASH);
+    boolean valid = Scrypt.verify(body.password(), admin != null ? admin.passwordHash() : DUMMY_HASH);
     if (admin == null || !valid) throw new AppError(401, "Incorrect username or password.");
     byte[] bytes = new byte[32];
     RANDOM.nextBytes(bytes);
@@ -115,7 +114,7 @@ public class AdminController {
     body.put("username", req.getAttribute("admin"));
     body.put("persistent", adminSessions.persistent());
     body.put("retentionDays", null);
-    body.put("prices", config.AI_PRICE_TABLE);
+    body.put("prices", config.aiPriceTable().entries());
     return body;
   }
 
@@ -210,9 +209,9 @@ public class AdminController {
 
   @PostMapping("/sessions/{sessionId}/purge")
   public ResponseEntity<Void> purge(@PathVariable String sessionId,
-      @RequestBody(required = false) JsonNode body, HttpServletRequest req) {
+      @Valid @RequestBody Requests.Purge body, HttpServletRequest req) {
     String id = uuidParam(sessionId);
-    String confirm = Validators.confirmSessionId(body);
+    String confirm = body.confirmSessionId();
     if (!confirm.equals(id)) {
       throw new AppError(400, "Confirm the exact session ID to permanently delete its history.", "CONFIRMATION_REQUIRED");
     }

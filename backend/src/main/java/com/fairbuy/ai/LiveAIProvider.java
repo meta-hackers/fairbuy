@@ -132,11 +132,11 @@ public class LiveAIProvider implements AIProvider {
     ((ObjectNode) input).set("currentConfig", JsonUtils.MAPPER.valueToTree(config));
     ((ObjectNode) input).set("conversation", JsonUtils.MAPPER.valueToTree(messages));
     JsonNode result = client.structured(
-        "ask".equals(phase) ? this.config.ASK_MODEL : this.config.CONFIGURE_MODEL,
+        "ask".equals(phase) ? this.config.askModel() : this.config.configureModel(),
         "ask".equals(phase) ? Prompts.ASK_PROMPT : Prompts.CONFIGURE_PROMPT,
         input, Schemas.conversation(),
         Map.of("reasoning", Map.of("effort",
-            "ask".equals(phase) ? this.config.ASK_REASONING_EFFORT : this.config.CONFIGURE_REASONING_EFFORT)),
+            "ask".equals(phase) ? this.config.askReasoningEffort() : this.config.configureReasoningEffort())),
         null, null);
     return Validators.conversationResult(result);
   }
@@ -147,8 +147,8 @@ public class LiveAIProvider implements AIProvider {
     input.put("context", context);
     input.put("feedback", reason);
     input.put("product", product);
-    JsonNode result = client.structured(config.CONFIGURE_MODEL, Prompts.LEARN_PROMPT, input,
-        Schemas.learned(), Map.of("reasoning", Map.of("effort", config.CONFIGURE_REASONING_EFFORT)), null, null);
+    JsonNode result = client.structured(config.configureModel(), Prompts.LEARN_PROMPT, input,
+        Schemas.learned(), Map.of("reasoning", Map.of("effort", config.configureReasoningEffort())), null, null);
     return Validators.learnedResult(result);
   }
 
@@ -489,7 +489,7 @@ public class LiveAIProvider implements AIProvider {
       Logger.error("discovery.source_catalog.failed", Logger.fields("roundId", context.discoverySessionId));
     }
     Logger.info("discovery.run.started", Logger.fields("roundId", context.discoverySessionId,
-        "provider", config.SEARCH_PROVIDER, "previousProducts", context.previousProducts.size(),
+        "provider", config.searchProvider(), "previousProducts", context.previousProducts.size(),
         "discardedProducts", context.discardedProducts.size(), "feedback", context.feedback.size(),
         "vertical", plan.vertical(), "plannedSellers", plan.sellers().size(),
         "plannedSpecs", plan.specs().size(), "timeoutMs", DISCOVERY_TIMEOUT_MS));
@@ -558,12 +558,12 @@ public class LiveAIProvider implements AIProvider {
         try {
           activity.accept(pass == 0 ? "Searching the web for products that match your brief."
               : "Searching for more alternatives while keeping your must-haves.");
-          if ("brave".equals(config.SEARCH_PROVIDER)) {
+          if ("brave".equals(config.searchProvider())) {
             DiscoveryResult snap;
             synchronized (resultLock) { snap = state.result; }
             research = braveResearch(context, snap.products, pass, planFinal, cancelled, activity);
           } else {
-            research = client.research(config.DISCOVERY_MODEL, Prompts.DISCOVERY_PROMPT, input, cancelled, null, null);
+            research = client.research(config.discoveryModel(), Prompts.DISCOVERY_PROMPT, input, cancelled, null, null);
           }
         } catch (AppError e) {
           if (cancelled.get()) { timedOut = true; break; }
@@ -600,7 +600,7 @@ public class LiveAIProvider implements AIProvider {
         extractionInput.put("research", Map.of("text", research.text(), "sources", research.sources()));
         Validators.Extraction extracted;
         try {
-          JsonNode extractedNode = client.structured(config.DISCOVERY_MODEL, Prompts.EXTRACT_PROMPT, extractionInput,
+          JsonNode extractedNode = client.structured(config.discoveryModel(), Prompts.EXTRACT_PROMPT, extractionInput,
               Schemas.extraction(),
               Map.of("max_output_tokens", 16000, "reasoning", Map.of("effort", "low")),
               parser::feed, cancelled);
@@ -795,17 +795,17 @@ public class LiveAIProvider implements AIProvider {
             + " sellers of " + product.name + ".");
       }
       MetaClient.Research research;
-      if ("brave".equals(config.SEARCH_PROVIDER)) {
+      if ("brave".equals(config.searchProvider())) {
         research = braveSellerResearch(product, effective, planFinal, cancelled, onActivity);
       } else {
-        research = client.research(config.SELLER_SEARCH_MODEL, Prompts.SELLER_SEARCH_PROMPT, input, cancelled,
-            "high", config.SELLER_SEARCH_REASONING_EFFORT);
+        research = client.research(config.sellerSearchModel(), Prompts.SELLER_SEARCH_PROMPT, input, cancelled,
+            "high", config.sellerSearchReasoningEffort());
       }
       Logger.info("seller_search.research.completed", Logger.fields("sessionId", context.sessionId,
           "productId", product.id, "durationMs", System.currentTimeMillis() - started,
           "sources", research.sources().size(), "researchChars", research.text().length(),
-          "provider", config.SEARCH_PROVIDER, "model", config.SELLER_SEARCH_MODEL,
-          "effort", config.SELLER_SEARCH_REASONING_EFFORT));
+          "provider", config.searchProvider(), "model", config.sellerSearchModel(),
+          "effort", config.sellerSearchReasoningEffort()));
       if (research.sources().isEmpty()) {
         SellerSearchResult empty = new SellerSearchResult(List.of(), List.of(),
             "No additional seller pages were returned for " + product.name + ".");
@@ -829,7 +829,7 @@ public class LiveAIProvider implements AIProvider {
       extractionInput.put("product", productInput);
       extractionInput.put("research", Map.of("text", research.text(), "sources", research.sources()));
       extractionInput.put("knownOffers", knownOffers);
-      JsonNode extractedNode = client.structured(config.SELLER_SEARCH_MODEL, Prompts.SELLER_EXTRACT_PROMPT, extractionInput,
+      JsonNode extractedNode = client.structured(config.sellerSearchModel(), Prompts.SELLER_EXTRACT_PROMPT, extractionInput,
           Schemas.sellerExtraction(), Map.of("max_output_tokens", 8000, "reasoning", Map.of("effort", "low")),
           parser::feed, cancelled);
       Validators.SellerExtraction extracted = Validators.sellerExtraction(extractedNode);
@@ -880,13 +880,13 @@ public class LiveAIProvider implements AIProvider {
   private static long braveNextRequestAt = 0;
 
   private void braveThrottle() {
-    if (config.BRAVE_MIN_INTERVAL_MS <= 0) return;
+    if (config.braveMinIntervalMs() <= 0) return;
     synchronized (BRAVE_LOCK) {
       long wait = braveNextRequestAt - System.currentTimeMillis();
       if (wait > 0) {
         try { Thread.sleep(wait); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
       }
-      braveNextRequestAt = System.currentTimeMillis() + config.BRAVE_MIN_INTERVAL_MS;
+      braveNextRequestAt = System.currentTimeMillis() + config.braveMinIntervalMs();
     }
   }
 
@@ -936,7 +936,7 @@ public class LiveAIProvider implements AIProvider {
         + "&count=15&extra_snippets=true";
     HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .timeout(Duration.ofSeconds(20))
-        .header("X-Subscription-Token", config.BRAVE_API_KEY)
+        .header("X-Subscription-Token", config.braveApiKey())
         .header("Accept", "application/json")
         .GET()
         .build();
@@ -952,8 +952,8 @@ public class LiveAIProvider implements AIProvider {
     }
     if (response.statusCode() == 429 && attempt == 0) {
       Logger.warn("discovery.brave.rate_limited", Logger.fields("retryInMs",
-          Math.max(1100, config.BRAVE_MIN_INTERVAL_MS)));
-      try { Thread.sleep(Math.max(1100, config.BRAVE_MIN_INTERVAL_MS)); }
+          Math.max(1100, config.braveMinIntervalMs())));
+      try { Thread.sleep(Math.max(1100, config.braveMinIntervalMs())); }
       catch (InterruptedException e) { Thread.currentThread().interrupt(); }
       return braveSearch(query, 1, cancelled);
     }

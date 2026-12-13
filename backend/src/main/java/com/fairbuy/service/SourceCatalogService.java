@@ -69,7 +69,7 @@ public class SourceCatalogService implements LiveCatalogLoader {
   }
 
   public synchronized CatalogStatus status() {
-    return new CatalogStatus(source, config.CATALOG_URL == null || config.CATALOG_URL.isEmpty() ? null : config.CATALOG_URL,
+    return new CatalogStatus(source, config.catalogUrl() == null || config.catalogUrl().isEmpty() ? null : config.catalogUrl(),
         fetchedAt, version, entries.size(), error);
   }
 
@@ -80,7 +80,7 @@ public class SourceCatalogService implements LiveCatalogLoader {
 
   public synchronized CatalogStatus sync() {
     ensureLoadedLocked();
-    String value = catalogUrlOverride != null ? catalogUrlOverride : config.CATALOG_URL;
+    String value = catalogUrlOverride != null ? catalogUrlOverride : config.catalogUrl();
     if (value == null || value.isEmpty()) return fail("No catalog URL is configured.");
     URI url;
     try { url = URI.create(value); }

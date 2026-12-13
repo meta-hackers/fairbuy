@@ -13,6 +13,10 @@ public class Constraint {
   public String label;
 
   public Constraint() {}
+
+  // Setter accessor for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+  public void setHard(boolean hard) { this.hard = hard; }
+
   public Constraint(String attribute, String op, Object value, boolean hard) {
     this.attribute = attribute; this.op = op; this.value = value; this.hard = hard;
   }

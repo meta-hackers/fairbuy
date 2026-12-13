@@ -35,5 +35,39 @@ java -jar backend/target/fairbuy-backend-1.0.0.jar
 npm run db:migrate                       # apply migrations only, then exit
 ```
 
+## Configuration
+
+`src/main/resources/application.yml` maps deployment variables to validated
+Spring Boot properties (`fairbuy.mode`, `fairbuy.database-url`, etc.).
+Use `--fairbuy.mode=demo` for a command-line override. Spring's `server.port`
+defaults to `PORT` or 4000. Local `.env` and `.env.backoffice` files are
+optional Java properties files: use `KEY=value` without `export` or shell
+quotes. The admin generator's single-quoted JSON is supported.
+
+## GraalVM native executable
+
+Production (Render) runs a GraalVM native image, not the fat jar. The
+`native` Maven profile comes from `spring-boot-starter-parent` 4.2.0 (it pins
+`native-maven-plugin` 1.1.18 and wires the `process-aot` /
+`add-reachability-metadata` executions); `pom.xml` only declares the plugin
+and the build arguments. Spring AOT hints for Jackson databind, the Liquibase
+custom changesets and classpath resources live in
+`src/main/java/com/fairbuy/config/NativeRuntimeHints.java` — register new
+serialized types there.
+
+```bash
+# Requires GraalVM JDK 25 (native-image) as JAVA_HOME; no GraalVM needed for
+# the JVM commands above. The container route (below) needs no local GraalVM.
+mvn -f backend/pom.xml -Pnative native:compile -DskipTests
+backend/target/fairbuy-backend        # native executable (demo: FAIRBUY_MODE=demo)
+
+# Full production image (same build Render runs from Dockerfile.native):
+podman build -f Dockerfile.native -t fairbuy:native .
+podman run --rm -p 4000:4000 -e PORT=4000 -e FAIRBUY_MODE=demo fairbuy:native
+```
+
+`mvn package` still builds the JVM jar (see `../Dockerfile`, kept as the
+rollback image). See [deployment](../docs/DEPLOYMENT.md) for the Render setup.
+
 See [local setup](../README.md), [API](../docs/API.md),
 [architecture](../docs/Architecture.md) and [deployment](../docs/DEPLOYMENT.md).

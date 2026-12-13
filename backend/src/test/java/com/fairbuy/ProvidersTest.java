@@ -89,7 +89,7 @@ class ProvidersTest {
   private String base() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
 
   private Settings liveSettings() {
-    return Settings.fromMap(Map.of(
+    return TestSettings.fromMap(Map.of(
         "FAIRBUY_MODE", "live", "MODEL_API_KEY", "test-key", "NODE_ENV", "test"));
   }
 

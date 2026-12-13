@@ -91,7 +91,7 @@ class LocationAndClassifierTest {
 
   @Test
   void illustrationClassifierDisabledReturnsProductsUnchanged() {
-    var config = Settings.fromMap(Map.of("FAIRBUY_MODE", "live", "NODE_ENV", "test"));
+    var config = TestSettings.fromMap(Map.of("FAIRBUY_MODE", "live", "NODE_ENV", "test"));
     var classifier = new IllustrationClassifier(config, HttpClient.newHttpClient(),
         base() + "/ai/%s/%s", null);
     Product p = new Product();
@@ -104,7 +104,7 @@ class LocationAndClassifierTest {
 
   @Test
   void illustrationClassifierUsesCloudflareModelChoice() {
-    var config = Settings.fromMap(Map.of(
+    var config = TestSettings.fromMap(Map.of(
         "FAIRBUY_MODE", "live", "NODE_ENV", "test",
         "ILLUSTRATION_CLASSIFIER_PROVIDER", "cloudflare",
         "ILLUSTRATION_CLASSIFIER_MODEL", "@cf/ibm-granite/granite-4.0-h-micro",
@@ -123,7 +123,7 @@ class LocationAndClassifierTest {
 
   @Test
   void illustrationClassifierDeterministicAliasSkipsProvider() {
-    var config = Settings.fromMap(Map.of(
+    var config = TestSettings.fromMap(Map.of(
         "FAIRBUY_MODE", "live", "NODE_ENV", "test",
         "ILLUSTRATION_CLASSIFIER_PROVIDER", "cloudflare",
         "CLOUDFLARE_ACCOUNT_ID", "a".repeat(32),

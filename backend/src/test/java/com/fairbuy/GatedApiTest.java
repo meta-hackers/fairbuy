@@ -11,11 +11,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @SpringBootTest(properties = {
-    "fairbuy.env.FAIRBUY_MODE=demo",
-    "fairbuy.env.DATABASE_URL=",
-    "fairbuy.env.APP_ACCESS_TOKEN=secret-app-password",
-    "fairbuy.env.NODE_ENV=test",
-    "fairbuy.env.CATALOG_SYNC_ON_START=false"
+    "fairbuy.mode=demo",
+    "fairbuy.database-url=",
+    "fairbuy.app-access-token=secret-app-password",
+    "fairbuy.environment=test",
+    "fairbuy.catalog-sync-on-start=false"
 })
 @AutoConfigureMockMvc
 class GatedApiTest {

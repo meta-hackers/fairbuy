@@ -58,6 +58,8 @@ public class ComparisonResult {
     public Long cents;
     public boolean known;
     public RankedPrice() {}
+    // Setter accessor for Jackson (GraalVM boolean field-setter bug, oracle/graal#12596).
+    public void setKnown(boolean known) { this.known = known; }
     public RankedPrice(Long cents, boolean known) { this.cents = cents; this.known = known; }
   }
 }
